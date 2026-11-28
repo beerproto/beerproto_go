@@ -304,20 +304,101 @@ func (x *EquipmentItemType) GetTransferLoss() *VolumeType {
 	return nil
 }
 
+// One job a vessel does in one brew: the item of the brew's EquipmentType
+// doing it, the job, and, on a job shared by more than one vessel, the share of
+// the job's volume this vessel holds.
+//
+// A job is an EquipmentBaseForm, and need not equal the item's own form: a
+// kettle mashing (brew in a bag) is an item of form BREW_KETTLE with a use of
+// job MASH_TUN. A Grainfather mashing, lautering, boiling and whirlpooling is
+// four uses naming one item, and the item is in equipment_items once, so a
+// sum over the items (losses) counts it once.
+//
+// Equipment with no uses (a setup, a BeerJSON import) is read by each item's
+// own form.
+type VesselUse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// An EquipmentItemType.id in the same brew's EquipmentType.
+	ItemId string            `protobuf:"bytes,1,opt,name=item_id,json=itemId,proto3" json:"item_id,omitempty"`
+	Job    EquipmentBaseForm `protobuf:"varint,2,opt,name=job,proto3,enum=beerproto.v1.EquipmentBaseForm" json:"job,omitempty"`
+	// The share of the job's volume this vessel holds. Unset when the vessel is
+	// alone on its job: it holds the whole of it.
+	Volume        *VolumeType `protobuf:"bytes,3,opt,name=volume,proto3" json:"volume,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VesselUse) Reset() {
+	*x = VesselUse{}
+	mi := &file_beerproto_v1_equipment_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VesselUse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VesselUse) ProtoMessage() {}
+
+func (x *VesselUse) ProtoReflect() protoreflect.Message {
+	mi := &file_beerproto_v1_equipment_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VesselUse.ProtoReflect.Descriptor instead.
+func (*VesselUse) Descriptor() ([]byte, []int) {
+	return file_beerproto_v1_equipment_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *VesselUse) GetItemId() string {
+	if x != nil {
+		return x.ItemId
+	}
+	return ""
+}
+
+func (x *VesselUse) GetJob() EquipmentBaseForm {
+	if x != nil {
+		return x.Job
+	}
+	return EquipmentBaseForm_EQUIPMENT_BASE_FORM_UNSPECIFIED
+}
+
+func (x *VesselUse) GetVolume() *VolumeType {
+	if x != nil {
+		return x.Volume
+	}
+	return nil
+}
+
 // Provides necessary information for brewing equipment set
+//
+// It is also the vessel list a recipe or a batch holds, which may have no name
+// (it was not filled from a setup) and no items (a recipe that names no
+// vessels yet), so neither is required.
 type EquipmentType struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name                string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	EquipmentItems      []*EquipmentItemType   `protobuf:"bytes,3,rep,name=equipment_items,json=equipmentItems,proto3" json:"equipment_items,omitempty"`
-	BrewhouseEfficiency *PercentType           `protobuf:"bytes,4,opt,name=brewhouse_efficiency,json=brewhouseEfficiency,proto3" json:"brewhouse_efficiency,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// The setup's name. On a recipe or batch, the setup the list was last
+	// filled from, or empty.
+	Name                string               `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	EquipmentItems      []*EquipmentItemType `protobuf:"bytes,3,rep,name=equipment_items,json=equipmentItems,proto3" json:"equipment_items,omitempty"`
+	BrewhouseEfficiency *PercentType         `protobuf:"bytes,4,opt,name=brewhouse_efficiency,json=brewhouseEfficiency,proto3" json:"brewhouse_efficiency,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
 
 func (x *EquipmentType) Reset() {
 	*x = EquipmentType{}
-	mi := &file_beerproto_v1_equipment_proto_msgTypes[2]
+	mi := &file_beerproto_v1_equipment_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -329,7 +410,7 @@ func (x *EquipmentType) String() string {
 func (*EquipmentType) ProtoMessage() {}
 
 func (x *EquipmentType) ProtoReflect() protoreflect.Message {
-	mi := &file_beerproto_v1_equipment_proto_msgTypes[2]
+	mi := &file_beerproto_v1_equipment_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -342,7 +423,7 @@ func (x *EquipmentType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EquipmentType.ProtoReflect.Descriptor instead.
 func (*EquipmentType) Descriptor() ([]byte, []int) {
-	return file_beerproto_v1_equipment_proto_rawDescGZIP(), []int{2}
+	return file_beerproto_v1_equipment_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *EquipmentType) GetId() string {
@@ -398,12 +479,15 @@ const file_beerproto_v1_equipment_proto_rawDesc = "" +
 	"efficiency\x18\n" +
 	" \x01(\v2\x19.beerproto.v1.PercentTypeR\n" +
 	"efficiency\x12=\n" +
-	"\rtransfer_loss\x18\v \x01(\v2\x18.beerproto.v1.VolumeTypeR\ftransferLoss\"\xee\x01\n" +
+	"\rtransfer_loss\x18\v \x01(\v2\x18.beerproto.v1.VolumeTypeR\ftransferLoss\"\xa3\x01\n" +
+	"\tVesselUse\x12$\n" +
+	"\aitem_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x06itemId\x12>\n" +
+	"\x03job\x18\x02 \x01(\x0e2\x1f.beerproto.v1.EquipmentBaseFormB\v\xbaH\b\xc8\x01\x01\x82\x01\x02 \x00R\x03job\x120\n" +
+	"\x06volume\x18\x03 \x01(\v2\x18.beerproto.v1.VolumeTypeR\x06volume\"\xd8\x01\n" +
 	"\rEquipmentType\x12\x1b\n" +
-	"\x02id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x02id\x12\x1e\n" +
-	"\x04name\x18\x02 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\x03R\x04name\x12R\n" +
-	"\x0fequipment_items\x18\x03 \x03(\v2\x1f.beerproto.v1.EquipmentItemTypeB\b\xbaH\x05\x92\x01\x02\b\x01R\x0eequipmentItems\x12L\n" +
+	"\x02id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12H\n" +
+	"\x0fequipment_items\x18\x03 \x03(\v2\x1f.beerproto.v1.EquipmentItemTypeR\x0eequipmentItems\x12L\n" +
 	"\x14brewhouse_efficiency\x18\x04 \x01(\v2\x19.beerproto.v1.PercentTypeR\x13brewhouseEfficiency*\xdd\x02\n" +
 	"\x11EquipmentBaseForm\x12#\n" +
 	"\x1fEQUIPMENT_BASE_FORM_UNSPECIFIED\x10\x00\x12\x1b\n" +
@@ -430,37 +514,40 @@ func file_beerproto_v1_equipment_proto_rawDescGZIP() []byte {
 }
 
 var file_beerproto_v1_equipment_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_beerproto_v1_equipment_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_beerproto_v1_equipment_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_beerproto_v1_equipment_proto_goTypes = []any{
 	(EquipmentBaseForm)(0),     // 0: beerproto.v1.EquipmentBaseForm
 	(*EquipmentBase)(nil),      // 1: beerproto.v1.EquipmentBase
 	(*EquipmentItemType)(nil),  // 2: beerproto.v1.EquipmentItemType
-	(*EquipmentType)(nil),      // 3: beerproto.v1.EquipmentType
-	(*VolumeType)(nil),         // 4: beerproto.v1.VolumeType
-	(*SpecificHeatType)(nil),   // 5: beerproto.v1.SpecificHeatType
-	(*SpecificVolumeType)(nil), // 6: beerproto.v1.SpecificVolumeType
-	(*MassType)(nil),           // 7: beerproto.v1.MassType
-	(*PercentType)(nil),        // 8: beerproto.v1.PercentType
+	(*VesselUse)(nil),          // 3: beerproto.v1.VesselUse
+	(*EquipmentType)(nil),      // 4: beerproto.v1.EquipmentType
+	(*VolumeType)(nil),         // 5: beerproto.v1.VolumeType
+	(*SpecificHeatType)(nil),   // 6: beerproto.v1.SpecificHeatType
+	(*SpecificVolumeType)(nil), // 7: beerproto.v1.SpecificVolumeType
+	(*MassType)(nil),           // 8: beerproto.v1.MassType
+	(*PercentType)(nil),        // 9: beerproto.v1.PercentType
 }
 var file_beerproto_v1_equipment_proto_depIdxs = []int32{
 	0,  // 0: beerproto.v1.EquipmentBase.form:type_name -> beerproto.v1.EquipmentBaseForm
-	4,  // 1: beerproto.v1.EquipmentBase.maximum_volume:type_name -> beerproto.v1.VolumeType
+	5,  // 1: beerproto.v1.EquipmentBase.maximum_volume:type_name -> beerproto.v1.VolumeType
 	1,  // 2: beerproto.v1.EquipmentItemType.base:type_name -> beerproto.v1.EquipmentBase
-	4,  // 3: beerproto.v1.EquipmentItemType.boil_rate_per_hour:type_name -> beerproto.v1.VolumeType
-	4,  // 4: beerproto.v1.EquipmentItemType.drain_rate_per_minute:type_name -> beerproto.v1.VolumeType
-	5,  // 5: beerproto.v1.EquipmentItemType.specific_heat:type_name -> beerproto.v1.SpecificHeatType
-	6,  // 6: beerproto.v1.EquipmentItemType.grain_absorption_rate:type_name -> beerproto.v1.SpecificVolumeType
-	7,  // 7: beerproto.v1.EquipmentItemType.weight:type_name -> beerproto.v1.MassType
-	4,  // 8: beerproto.v1.EquipmentItemType.loss:type_name -> beerproto.v1.VolumeType
-	8,  // 9: beerproto.v1.EquipmentItemType.efficiency:type_name -> beerproto.v1.PercentType
-	4,  // 10: beerproto.v1.EquipmentItemType.transfer_loss:type_name -> beerproto.v1.VolumeType
-	2,  // 11: beerproto.v1.EquipmentType.equipment_items:type_name -> beerproto.v1.EquipmentItemType
-	8,  // 12: beerproto.v1.EquipmentType.brewhouse_efficiency:type_name -> beerproto.v1.PercentType
-	13, // [13:13] is the sub-list for method output_type
-	13, // [13:13] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	5,  // 3: beerproto.v1.EquipmentItemType.boil_rate_per_hour:type_name -> beerproto.v1.VolumeType
+	5,  // 4: beerproto.v1.EquipmentItemType.drain_rate_per_minute:type_name -> beerproto.v1.VolumeType
+	6,  // 5: beerproto.v1.EquipmentItemType.specific_heat:type_name -> beerproto.v1.SpecificHeatType
+	7,  // 6: beerproto.v1.EquipmentItemType.grain_absorption_rate:type_name -> beerproto.v1.SpecificVolumeType
+	8,  // 7: beerproto.v1.EquipmentItemType.weight:type_name -> beerproto.v1.MassType
+	5,  // 8: beerproto.v1.EquipmentItemType.loss:type_name -> beerproto.v1.VolumeType
+	9,  // 9: beerproto.v1.EquipmentItemType.efficiency:type_name -> beerproto.v1.PercentType
+	5,  // 10: beerproto.v1.EquipmentItemType.transfer_loss:type_name -> beerproto.v1.VolumeType
+	0,  // 11: beerproto.v1.VesselUse.job:type_name -> beerproto.v1.EquipmentBaseForm
+	5,  // 12: beerproto.v1.VesselUse.volume:type_name -> beerproto.v1.VolumeType
+	2,  // 13: beerproto.v1.EquipmentType.equipment_items:type_name -> beerproto.v1.EquipmentItemType
+	9,  // 14: beerproto.v1.EquipmentType.brewhouse_efficiency:type_name -> beerproto.v1.PercentType
+	15, // [15:15] is the sub-list for method output_type
+	15, // [15:15] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_beerproto_v1_equipment_proto_init() }
@@ -475,7 +562,7 @@ func file_beerproto_v1_equipment_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_beerproto_v1_equipment_proto_rawDesc), len(file_beerproto_v1_equipment_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   3,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

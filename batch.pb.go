@@ -29,6 +29,58 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type BrewTurnStatus int32
+
+const (
+	BrewTurnStatus_BREW_TURN_STATUS_UNSPECIFIED BrewTurnStatus = 0
+	BrewTurnStatus_BREW_TURN_STATUS_PLANNED     BrewTurnStatus = 1
+	BrewTurnStatus_BREW_TURN_STATUS_BREWING     BrewTurnStatus = 2
+	BrewTurnStatus_BREW_TURN_STATUS_DONE        BrewTurnStatus = 3
+)
+
+// Enum value maps for BrewTurnStatus.
+var (
+	BrewTurnStatus_name = map[int32]string{
+		0: "BREW_TURN_STATUS_UNSPECIFIED",
+		1: "BREW_TURN_STATUS_PLANNED",
+		2: "BREW_TURN_STATUS_BREWING",
+		3: "BREW_TURN_STATUS_DONE",
+	}
+	BrewTurnStatus_value = map[string]int32{
+		"BREW_TURN_STATUS_UNSPECIFIED": 0,
+		"BREW_TURN_STATUS_PLANNED":     1,
+		"BREW_TURN_STATUS_BREWING":     2,
+		"BREW_TURN_STATUS_DONE":        3,
+	}
+)
+
+func (x BrewTurnStatus) Enum() *BrewTurnStatus {
+	p := new(BrewTurnStatus)
+	*p = x
+	return p
+}
+
+func (x BrewTurnStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (BrewTurnStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_beerproto_v1_batch_proto_enumTypes[0].Descriptor()
+}
+
+func (BrewTurnStatus) Type() protoreflect.EnumType {
+	return &file_beerproto_v1_batch_proto_enumTypes[0]
+}
+
+func (x BrewTurnStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use BrewTurnStatus.Descriptor instead.
+func (BrewTurnStatus) EnumDescriptor() ([]byte, []int) {
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{0}
+}
+
 // The shape of wine being made, for the sake of the acidity it is aimed at.
 //
 // Titratable acidity is the one target where wines genuinely disagree with
@@ -84,11 +136,11 @@ func (x WineStyleType) String() string {
 }
 
 func (WineStyleType) Descriptor() protoreflect.EnumDescriptor {
-	return file_beerproto_v1_batch_proto_enumTypes[0].Descriptor()
+	return file_beerproto_v1_batch_proto_enumTypes[1].Descriptor()
 }
 
 func (WineStyleType) Type() protoreflect.EnumType {
-	return &file_beerproto_v1_batch_proto_enumTypes[0]
+	return &file_beerproto_v1_batch_proto_enumTypes[1]
 }
 
 func (x WineStyleType) Number() protoreflect.EnumNumber {
@@ -97,7 +149,7 @@ func (x WineStyleType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use WineStyleType.Descriptor instead.
 func (WineStyleType) EnumDescriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{0}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{1}
 }
 
 type BatchStatusType int32
@@ -145,11 +197,11 @@ func (x BatchStatusType) String() string {
 }
 
 func (BatchStatusType) Descriptor() protoreflect.EnumDescriptor {
-	return file_beerproto_v1_batch_proto_enumTypes[1].Descriptor()
+	return file_beerproto_v1_batch_proto_enumTypes[2].Descriptor()
 }
 
 func (BatchStatusType) Type() protoreflect.EnumType {
-	return &file_beerproto_v1_batch_proto_enumTypes[1]
+	return &file_beerproto_v1_batch_proto_enumTypes[2]
 }
 
 func (x BatchStatusType) Number() protoreflect.EnumNumber {
@@ -158,7 +210,7 @@ func (x BatchStatusType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BatchStatusType.Descriptor instead.
 func (BatchStatusType) EnumDescriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{1}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{2}
 }
 
 type WaterAdjustmentStrategyType int32
@@ -197,11 +249,11 @@ func (x WaterAdjustmentStrategyType) String() string {
 }
 
 func (WaterAdjustmentStrategyType) Descriptor() protoreflect.EnumDescriptor {
-	return file_beerproto_v1_batch_proto_enumTypes[2].Descriptor()
+	return file_beerproto_v1_batch_proto_enumTypes[3].Descriptor()
 }
 
 func (WaterAdjustmentStrategyType) Type() protoreflect.EnumType {
-	return &file_beerproto_v1_batch_proto_enumTypes[2]
+	return &file_beerproto_v1_batch_proto_enumTypes[3]
 }
 
 func (x WaterAdjustmentStrategyType) Number() protoreflect.EnumNumber {
@@ -210,7 +262,7 @@ func (x WaterAdjustmentStrategyType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use WaterAdjustmentStrategyType.Descriptor instead.
 func (WaterAdjustmentStrategyType) EnumDescriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{2}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{3}
 }
 
 type MashAcidBasis int32
@@ -248,11 +300,11 @@ func (x MashAcidBasis) String() string {
 }
 
 func (MashAcidBasis) Descriptor() protoreflect.EnumDescriptor {
-	return file_beerproto_v1_batch_proto_enumTypes[3].Descriptor()
+	return file_beerproto_v1_batch_proto_enumTypes[4].Descriptor()
 }
 
 func (MashAcidBasis) Type() protoreflect.EnumType {
-	return &file_beerproto_v1_batch_proto_enumTypes[3]
+	return &file_beerproto_v1_batch_proto_enumTypes[4]
 }
 
 func (x MashAcidBasis) Number() protoreflect.EnumNumber {
@@ -261,7 +313,7 @@ func (x MashAcidBasis) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MashAcidBasis.Descriptor instead.
 func (MashAcidBasis) EnumDescriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{3}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{4}
 }
 
 type GrowthModel int32
@@ -303,11 +355,11 @@ func (x GrowthModel) String() string {
 }
 
 func (GrowthModel) Descriptor() protoreflect.EnumDescriptor {
-	return file_beerproto_v1_batch_proto_enumTypes[4].Descriptor()
+	return file_beerproto_v1_batch_proto_enumTypes[5].Descriptor()
 }
 
 func (GrowthModel) Type() protoreflect.EnumType {
-	return &file_beerproto_v1_batch_proto_enumTypes[4]
+	return &file_beerproto_v1_batch_proto_enumTypes[5]
 }
 
 func (x GrowthModel) Number() protoreflect.EnumNumber {
@@ -316,7 +368,7 @@ func (x GrowthModel) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GrowthModel.Descriptor instead.
 func (GrowthModel) EnumDescriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{4}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{5}
 }
 
 type Batch struct {
@@ -328,26 +380,36 @@ type Batch struct {
 	// one, and what keeps a Batch meaningful on its own. How the recipe is then
 	// resolved — a live document, a snapshot frozen at brew time, a file
 	// alongside — is left to whatever stores the batch.
-	RecipeId                string                      `protobuf:"bytes,2,opt,name=recipe_id,json=recipeId,proto3" json:"recipe_id,omitempty"`
-	Name                    string                      `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Batch                   uint32                      `protobuf:"varint,4,opt,name=batch,proto3" json:"batch,omitempty"`
-	Date                    *timestamppb.Timestamp      `protobuf:"bytes,5,opt,name=date,proto3" json:"date,omitempty"`
-	Status                  BatchStatusType             `protobuf:"varint,6,opt,name=status,proto3,enum=beerproto.v1.BatchStatusType" json:"status,omitempty"`
-	BrewStep                uint32                      `protobuf:"varint,7,opt,name=brew_step,json=brewStep,proto3" json:"brew_step,omitempty"`
+	RecipeId string `protobuf:"bytes,2,opt,name=recipe_id,json=recipeId,proto3" json:"recipe_id,omitempty"`
+	Name     string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Batch    uint32 `protobuf:"varint,4,opt,name=batch,proto3" json:"batch,omitempty"`
+	// The batch's planned start, which a schedule reads. Each turn has its own
+	// brew_date; the first turn's defaults to this.
+	Date   *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=date,proto3" json:"date,omitempty"`
+	Status BatchStatusType        `protobuf:"varint,6,opt,name=status,proto3,enum=beerproto.v1.BatchStatusType" json:"status,omitempty"`
+	// Every vessel the batch uses, hot side and cold, each once however many
+	// jobs it does. Which job each does is in vessel_uses here (the cold side)
+	// and in each turn's vessel_uses (its hot side).
 	Equipment               *EquipmentType              `protobuf:"bytes,8,opt,name=equipment,proto3" json:"equipment,omitempty"`
 	Starters                []*Starter                  `protobuf:"bytes,9,rep,name=starters,proto3" json:"starters,omitempty"`
 	WaterAdjustmentStrategy WaterAdjustmentStrategyType `protobuf:"varint,10,opt,name=water_adjustment_strategy,json=waterAdjustmentStrategy,proto3,enum=beerproto.v1.WaterAdjustmentStrategyType" json:"water_adjustment_strategy,omitempty"`
-	MashAcidAdditions       []*MashAcidAddition         `protobuf:"bytes,11,rep,name=mash_acid_additions,json=mashAcidAdditions,proto3" json:"mash_acid_additions,omitempty"`
 	FermentationProfile     *FermentationProfile        `protobuf:"bytes,12,opt,name=fermentation_profile,json=fermentationProfile,proto3" json:"fermentation_profile,omitempty"`
 	Measurements            *Measurements               `protobuf:"bytes,13,opt,name=measurements,proto3" json:"measurements,omitempty"`
-	// What the recipe predicted, frozen at Brew. See Estimates.
-	Estimates *Estimates `protobuf:"bytes,14,opt,name=estimates,proto3" json:"estimates,omitempty"`
-	Logs      []*Log     `protobuf:"bytes,15,rep,name=logs,proto3" json:"logs,omitempty"`
-	Notes     string     `protobuf:"bytes,16,opt,name=notes,proto3" json:"notes,omitempty"`
-	Rating    float64    `protobuf:"fixed64,17,opt,name=rating,proto3" json:"rating,omitempty"`
+	Logs                    []*Log                      `protobuf:"bytes,15,rep,name=logs,proto3" json:"logs,omitempty"`
+	Notes                   string                      `protobuf:"bytes,16,opt,name=notes,proto3" json:"notes,omitempty"`
+	Rating                  float64                     `protobuf:"fixed64,17,opt,name=rating,proto3" json:"rating,omitempty"`
 	// Which acidity target a wine is being made to. Empty for anything that is
 	// not wine.
-	WineStyle     WineStyleType `protobuf:"varint,18,opt,name=wine_style,json=wineStyle,proto3,enum=beerproto.v1.WineStyleType" json:"wine_style,omitempty"`
+	WineStyle WineStyleType `protobuf:"varint,18,opt,name=wine_style,json=wineStyle,proto3,enum=beerproto.v1.WineStyleType" json:"wine_style,omitempty"`
+	// The cold-side jobs: FERMENTER, AGING_VESSEL and PACKAGING_VESSEL (a brite
+	// tank), each naming an item of equipment. A split fermentation is two
+	// FERMENTER uses, each with its share. The hot-side jobs are on the turns.
+	VesselUses []*VesselUse `protobuf:"bytes,19,rep,name=vessel_uses,json=vesselUses,proto3" json:"vessel_uses,omitempty"`
+	// The runs of the hot side, in order. A batch brewed once has one; a double
+	// batch has two, both into this batch's one cold side. Never empty.
+	Turns []*BrewTurn `protobuf:"bytes,20,rep,name=turns,proto3" json:"turns,omitempty"`
+	// The beer moving between the cold-side vessels, in order of `at`.
+	Transfers     []*VesselTransfer `protobuf:"bytes,21,rep,name=transfers,proto3" json:"transfers,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -424,13 +486,6 @@ func (x *Batch) GetStatus() BatchStatusType {
 	return BatchStatusType_BATCH_STATUS_TYPE_UNSPECIFIED
 }
 
-func (x *Batch) GetBrewStep() uint32 {
-	if x != nil {
-		return x.BrewStep
-	}
-	return 0
-}
-
 func (x *Batch) GetEquipment() *EquipmentType {
 	if x != nil {
 		return x.Equipment
@@ -452,13 +507,6 @@ func (x *Batch) GetWaterAdjustmentStrategy() WaterAdjustmentStrategyType {
 	return WaterAdjustmentStrategyType_WATER_ADJUSTMENT_STRATEGY_TYPE_UNSPECIFIED
 }
 
-func (x *Batch) GetMashAcidAdditions() []*MashAcidAddition {
-	if x != nil {
-		return x.MashAcidAdditions
-	}
-	return nil
-}
-
 func (x *Batch) GetFermentationProfile() *FermentationProfile {
 	if x != nil {
 		return x.FermentationProfile
@@ -469,13 +517,6 @@ func (x *Batch) GetFermentationProfile() *FermentationProfile {
 func (x *Batch) GetMeasurements() *Measurements {
 	if x != nil {
 		return x.Measurements
-	}
-	return nil
-}
-
-func (x *Batch) GetEstimates() *Estimates {
-	if x != nil {
-		return x.Estimates
 	}
 	return nil
 }
@@ -506,6 +547,402 @@ func (x *Batch) GetWineStyle() WineStyleType {
 		return x.WineStyle
 	}
 	return WineStyleType_WINE_STYLE_TYPE_UNSPECIFIED
+}
+
+func (x *Batch) GetVesselUses() []*VesselUse {
+	if x != nil {
+		return x.VesselUses
+	}
+	return nil
+}
+
+func (x *Batch) GetTurns() []*BrewTurn {
+	if x != nil {
+		return x.Turns
+	}
+	return nil
+}
+
+func (x *Batch) GetTransfers() []*VesselTransfer {
+	if x != nil {
+		return x.Transfers
+	}
+	return nil
+}
+
+// One run of a batch's hot side: its own brew day, vessels, progress and
+// brew-day measurements. Every turn brews the recipe once, at its batch size,
+// into the batch's fermenting vessels.
+type BrewTurn struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Id       string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	BrewDate *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=brew_date,json=brewDate,proto3" json:"brew_date,omitempty"`
+	// This turn's hot-side jobs: HLT, MASH_TUN, LAUTER_TUN, BREW_KETTLE and
+	// WHIRLPOOL_VESSEL, each naming an item of the batch's equipment. Empty for
+	// a recipe with no hot side (a no-boil kit, a fresh wort kit).
+	VesselUses []*VesselUse `protobuf:"bytes,3,rep,name=vessel_uses,json=vesselUses,proto3" json:"vessel_uses,omitempty"`
+	// How far through its brew-day steps this turn is.
+	BrewStep     uint32                `protobuf:"varint,4,opt,name=brew_step,json=brewStep,proto3" json:"brew_step,omitempty"`
+	Measurements *BrewTurnMeasurements `protobuf:"bytes,5,opt,name=measurements,proto3" json:"measurements,omitempty"`
+	Status       BrewTurnStatus        `protobuf:"varint,6,opt,name=status,proto3,enum=beerproto.v1.BrewTurnStatus" json:"status,omitempty"`
+	// The acid doses committed for this turn's mash. See MashAcidAddition.
+	MashAcidAdditions []*MashAcidAddition `protobuf:"bytes,7,rep,name=mash_acid_additions,json=mashAcidAdditions,proto3" json:"mash_acid_additions,omitempty"`
+	// What the recipe predicted for this turn, frozen when it is brewed. Per
+	// turn because the figures depend on the vessels it is brewed in, and a
+	// second turn may use another kettle. See Estimates.
+	Estimates     *Estimates `protobuf:"bytes,8,opt,name=estimates,proto3" json:"estimates,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BrewTurn) Reset() {
+	*x = BrewTurn{}
+	mi := &file_beerproto_v1_batch_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BrewTurn) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BrewTurn) ProtoMessage() {}
+
+func (x *BrewTurn) ProtoReflect() protoreflect.Message {
+	mi := &file_beerproto_v1_batch_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BrewTurn.ProtoReflect.Descriptor instead.
+func (*BrewTurn) Descriptor() ([]byte, []int) {
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *BrewTurn) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *BrewTurn) GetBrewDate() *timestamppb.Timestamp {
+	if x != nil {
+		return x.BrewDate
+	}
+	return nil
+}
+
+func (x *BrewTurn) GetVesselUses() []*VesselUse {
+	if x != nil {
+		return x.VesselUses
+	}
+	return nil
+}
+
+func (x *BrewTurn) GetBrewStep() uint32 {
+	if x != nil {
+		return x.BrewStep
+	}
+	return 0
+}
+
+func (x *BrewTurn) GetMeasurements() *BrewTurnMeasurements {
+	if x != nil {
+		return x.Measurements
+	}
+	return nil
+}
+
+func (x *BrewTurn) GetStatus() BrewTurnStatus {
+	if x != nil {
+		return x.Status
+	}
+	return BrewTurnStatus_BREW_TURN_STATUS_UNSPECIFIED
+}
+
+func (x *BrewTurn) GetMashAcidAdditions() []*MashAcidAddition {
+	if x != nil {
+		return x.MashAcidAdditions
+	}
+	return nil
+}
+
+func (x *BrewTurn) GetEstimates() *Estimates {
+	if x != nil {
+		return x.Estimates
+	}
+	return nil
+}
+
+// What is measured on one turn's brew day. The batch's own Measurements hold
+// what is measured after the turns come together in the fermenting vessels.
+type BrewTurnMeasurements struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Volumes, in process order. See Measurements for the boil_volume /
+	// pre_boil_volume overlap these carry over.
+	BoilVolume           *VolumeType `protobuf:"bytes,1,opt,name=boil_volume,json=boilVolume,proto3" json:"boil_volume,omitempty"`
+	PreBoilVolume        *VolumeType `protobuf:"bytes,2,opt,name=pre_boil_volume,json=preBoilVolume,proto3" json:"pre_boil_volume,omitempty"`
+	PostBoilKettleVolume *VolumeType `protobuf:"bytes,3,opt,name=post_boil_kettle_volume,json=postBoilKettleVolume,proto3" json:"post_boil_kettle_volume,omitempty"`
+	BoilOffPerHour       *VolumeType `protobuf:"bytes,4,opt,name=boil_off_per_hour,json=boilOffPerHour,proto3" json:"boil_off_per_hour,omitempty"`
+	// What this turn put into the fermenting vessels. The batch's
+	// Measurements.fermenter_volume is the whole, once every turn is in.
+	FermenterVolume *VolumeType `protobuf:"bytes,5,opt,name=fermenter_volume,json=fermenterVolume,proto3" json:"fermenter_volume,omitempty"`
+	// Gravities, in process order. `first_wort_gravity` is the first runnings,
+	// before any sparge is collected; with pre_boil_gravity it separates
+	// conversion in the tun from how well the grain bed was rinsed.
+	FirstWortGravity *GravityType `protobuf:"bytes,6,opt,name=first_wort_gravity,json=firstWortGravity,proto3" json:"first_wort_gravity,omitempty"`
+	PreBoilGravity   *GravityType `protobuf:"bytes,7,opt,name=pre_boil_gravity,json=preBoilGravity,proto3" json:"pre_boil_gravity,omitempty"`
+	PostBoilGravity  *GravityType `protobuf:"bytes,8,opt,name=post_boil_gravity,json=postBoilGravity,proto3" json:"post_boil_gravity,omitempty"`
+	// The gravity this turn's wort went into the fermenter at. The batch's
+	// Measurements.original_gravity is the turns mixed.
+	OriginalGravity *GravityType `protobuf:"bytes,9,opt,name=original_gravity,json=originalGravity,proto3" json:"original_gravity,omitempty"`
+	// All four halves of beerproto.EfficiencyType, for this turn.
+	ConversionEfficiency *PercentType `protobuf:"bytes,10,opt,name=conversion_efficiency,json=conversionEfficiency,proto3" json:"conversion_efficiency,omitempty"`
+	LauterEfficiency     *PercentType `protobuf:"bytes,11,opt,name=lauter_efficiency,json=lauterEfficiency,proto3" json:"lauter_efficiency,omitempty"`
+	MashEfficiency       *PercentType `protobuf:"bytes,12,opt,name=mash_efficiency,json=mashEfficiency,proto3" json:"mash_efficiency,omitempty"`
+	BrewhouseEfficiency  *PercentType `protobuf:"bytes,13,opt,name=brewhouse_efficiency,json=brewhouseEfficiency,proto3" json:"brewhouse_efficiency,omitempty"`
+	MashPh               *AcidityType `protobuf:"bytes,14,opt,name=mash_ph,json=mashPh,proto3" json:"mash_ph,omitempty"`
+	// What the boil actually ran for. Drives the real boil-off rate.
+	BoilTime      *TimeType `protobuf:"bytes,15,opt,name=boil_time,json=boilTime,proto3" json:"boil_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BrewTurnMeasurements) Reset() {
+	*x = BrewTurnMeasurements{}
+	mi := &file_beerproto_v1_batch_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BrewTurnMeasurements) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BrewTurnMeasurements) ProtoMessage() {}
+
+func (x *BrewTurnMeasurements) ProtoReflect() protoreflect.Message {
+	mi := &file_beerproto_v1_batch_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BrewTurnMeasurements.ProtoReflect.Descriptor instead.
+func (*BrewTurnMeasurements) Descriptor() ([]byte, []int) {
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *BrewTurnMeasurements) GetBoilVolume() *VolumeType {
+	if x != nil {
+		return x.BoilVolume
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetPreBoilVolume() *VolumeType {
+	if x != nil {
+		return x.PreBoilVolume
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetPostBoilKettleVolume() *VolumeType {
+	if x != nil {
+		return x.PostBoilKettleVolume
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetBoilOffPerHour() *VolumeType {
+	if x != nil {
+		return x.BoilOffPerHour
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetFermenterVolume() *VolumeType {
+	if x != nil {
+		return x.FermenterVolume
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetFirstWortGravity() *GravityType {
+	if x != nil {
+		return x.FirstWortGravity
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetPreBoilGravity() *GravityType {
+	if x != nil {
+		return x.PreBoilGravity
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetPostBoilGravity() *GravityType {
+	if x != nil {
+		return x.PostBoilGravity
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetOriginalGravity() *GravityType {
+	if x != nil {
+		return x.OriginalGravity
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetConversionEfficiency() *PercentType {
+	if x != nil {
+		return x.ConversionEfficiency
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetLauterEfficiency() *PercentType {
+	if x != nil {
+		return x.LauterEfficiency
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetMashEfficiency() *PercentType {
+	if x != nil {
+		return x.MashEfficiency
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetBrewhouseEfficiency() *PercentType {
+	if x != nil {
+		return x.BrewhouseEfficiency
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetMashPh() *AcidityType {
+	if x != nil {
+		return x.MashPh
+	}
+	return nil
+}
+
+func (x *BrewTurnMeasurements) GetBoilTime() *TimeType {
+	if x != nil {
+		return x.BoilTime
+	}
+	return nil
+}
+
+// The beer moving from one set of cold-side vessels into the next: fermenters
+// to a barrel, a barrel to a brite tank. A split fermentation's two fermenters
+// going into one brite tank is one transfer.
+//
+// Transfers go forwards only, fermenter → aging vessel → brite tank, and either
+// later job may be skipped. Packaging straight from the vessels the beer is in
+// needs no transfer.
+type VesselTransfer struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// EquipmentItemType ids of the batch's equipment the beer left.
+	FromItemIds []string `protobuf:"bytes,2,rep,name=from_item_ids,json=fromItemIds,proto3" json:"from_item_ids,omitempty"`
+	// EquipmentItemType ids of the batch's equipment the beer went into.
+	ToItemIds []string               `protobuf:"bytes,3,rep,name=to_item_ids,json=toItemIds,proto3" json:"to_item_ids,omitempty"`
+	At        *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=at,proto3" json:"at,omitempty"`
+	// What went in, across every `to` vessel.
+	Volume *VolumeType `protobuf:"bytes,5,opt,name=volume,proto3" json:"volume,omitempty"`
+	// What was left behind or spilt.
+	Loss          *VolumeType `protobuf:"bytes,6,opt,name=loss,proto3" json:"loss,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VesselTransfer) Reset() {
+	*x = VesselTransfer{}
+	mi := &file_beerproto_v1_batch_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VesselTransfer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VesselTransfer) ProtoMessage() {}
+
+func (x *VesselTransfer) ProtoReflect() protoreflect.Message {
+	mi := &file_beerproto_v1_batch_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VesselTransfer.ProtoReflect.Descriptor instead.
+func (*VesselTransfer) Descriptor() ([]byte, []int) {
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *VesselTransfer) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *VesselTransfer) GetFromItemIds() []string {
+	if x != nil {
+		return x.FromItemIds
+	}
+	return nil
+}
+
+func (x *VesselTransfer) GetToItemIds() []string {
+	if x != nil {
+		return x.ToItemIds
+	}
+	return nil
+}
+
+func (x *VesselTransfer) GetAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.At
+	}
+	return nil
+}
+
+func (x *VesselTransfer) GetVolume() *VolumeType {
+	if x != nil {
+		return x.Volume
+	}
+	return nil
+}
+
+func (x *VesselTransfer) GetLoss() *VolumeType {
+	if x != nil {
+		return x.Loss
+	}
+	return nil
 }
 
 // An acid dose the brewer has committed to for this batch's mash.
@@ -540,7 +977,7 @@ type MashAcidAddition struct {
 
 func (x *MashAcidAddition) Reset() {
 	*x = MashAcidAddition{}
-	mi := &file_beerproto_v1_batch_proto_msgTypes[1]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -552,7 +989,7 @@ func (x *MashAcidAddition) String() string {
 func (*MashAcidAddition) ProtoMessage() {}
 
 func (x *MashAcidAddition) ProtoReflect() protoreflect.Message {
-	mi := &file_beerproto_v1_batch_proto_msgTypes[1]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -565,7 +1002,7 @@ func (x *MashAcidAddition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MashAcidAddition.ProtoReflect.Descriptor instead.
 func (*MashAcidAddition) Descriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{1}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *MashAcidAddition) GetId() string {
@@ -645,7 +1082,7 @@ type Starter struct {
 
 func (x *Starter) Reset() {
 	*x = Starter{}
-	mi := &file_beerproto_v1_batch_proto_msgTypes[2]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -657,7 +1094,7 @@ func (x *Starter) String() string {
 func (*Starter) ProtoMessage() {}
 
 func (x *Starter) ProtoReflect() protoreflect.Message {
-	mi := &file_beerproto_v1_batch_proto_msgTypes[2]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -670,7 +1107,7 @@ func (x *Starter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Starter.ProtoReflect.Descriptor instead.
 func (*Starter) Descriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{2}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Starter) GetId() string {
@@ -727,7 +1164,7 @@ type StarterStep struct {
 
 func (x *StarterStep) Reset() {
 	*x = StarterStep{}
-	mi := &file_beerproto_v1_batch_proto_msgTypes[3]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -739,7 +1176,7 @@ func (x *StarterStep) String() string {
 func (*StarterStep) ProtoMessage() {}
 
 func (x *StarterStep) ProtoReflect() protoreflect.Message {
-	mi := &file_beerproto_v1_batch_proto_msgTypes[3]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -752,7 +1189,7 @@ func (x *StarterStep) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StarterStep.ProtoReflect.Descriptor instead.
 func (*StarterStep) Descriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{3}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *StarterStep) GetId() string {
@@ -796,7 +1233,7 @@ type StepRate struct {
 
 func (x *StepRate) Reset() {
 	*x = StepRate{}
-	mi := &file_beerproto_v1_batch_proto_msgTypes[4]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -808,7 +1245,7 @@ func (x *StepRate) String() string {
 func (*StepRate) ProtoMessage() {}
 
 func (x *StepRate) ProtoReflect() protoreflect.Message {
-	mi := &file_beerproto_v1_batch_proto_msgTypes[4]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -821,7 +1258,7 @@ func (x *StepRate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StepRate.ProtoReflect.Descriptor instead.
 func (*StepRate) Descriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{4}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *StepRate) GetDme() *MassType {
@@ -865,7 +1302,7 @@ type CulturePitchRate struct {
 
 func (x *CulturePitchRate) Reset() {
 	*x = CulturePitchRate{}
-	mi := &file_beerproto_v1_batch_proto_msgTypes[5]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -877,7 +1314,7 @@ func (x *CulturePitchRate) String() string {
 func (*CulturePitchRate) ProtoMessage() {}
 
 func (x *CulturePitchRate) ProtoReflect() protoreflect.Message {
-	mi := &file_beerproto_v1_batch_proto_msgTypes[5]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -890,7 +1327,7 @@ func (x *CulturePitchRate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CulturePitchRate.ProtoReflect.Descriptor instead.
 func (*CulturePitchRate) Descriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{5}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *CulturePitchRate) GetTargetPitchRateCells() *CellCountType {
@@ -953,7 +1390,7 @@ type Log struct {
 
 func (x *Log) Reset() {
 	*x = Log{}
-	mi := &file_beerproto_v1_batch_proto_msgTypes[6]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -965,7 +1402,7 @@ func (x *Log) String() string {
 func (*Log) ProtoMessage() {}
 
 func (x *Log) ProtoReflect() protoreflect.Message {
-	mi := &file_beerproto_v1_batch_proto_msgTypes[6]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -978,7 +1415,7 @@ func (x *Log) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Log.ProtoReflect.Descriptor instead.
 func (*Log) Descriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{6}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *Log) GetId() string {
@@ -1062,7 +1499,7 @@ type Taste struct {
 
 func (x *Taste) Reset() {
 	*x = Taste{}
-	mi := &file_beerproto_v1_batch_proto_msgTypes[7]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1074,7 +1511,7 @@ func (x *Taste) String() string {
 func (*Taste) ProtoMessage() {}
 
 func (x *Taste) ProtoReflect() protoreflect.Message {
-	mi := &file_beerproto_v1_batch_proto_msgTypes[7]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1087,7 +1524,7 @@ func (x *Taste) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Taste.ProtoReflect.Descriptor instead.
 func (*Taste) Descriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{7}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *Taste) GetRating() float64 {
@@ -1142,7 +1579,7 @@ type FermentationProfile struct {
 
 func (x *FermentationProfile) Reset() {
 	*x = FermentationProfile{}
-	mi := &file_beerproto_v1_batch_proto_msgTypes[8]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1154,7 +1591,7 @@ func (x *FermentationProfile) String() string {
 func (*FermentationProfile) ProtoMessage() {}
 
 func (x *FermentationProfile) ProtoReflect() protoreflect.Message {
-	mi := &file_beerproto_v1_batch_proto_msgTypes[8]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1167,7 +1604,7 @@ func (x *FermentationProfile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FermentationProfile.ProtoReflect.Descriptor instead.
 func (*FermentationProfile) Descriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{8}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *FermentationProfile) GetFermentationStart() *timestamppb.Timestamp {
@@ -1189,58 +1626,38 @@ func (x *FermentationProfile) GetBottlingDate() *timestamppb.Timestamp {
 //
 // Observations only. A change to the plan — a substituted hop, a different
 // weight — is a design change, and belongs with the recipe rather than here.
+//
+// These are the batch's figures once its turns are together in the fermenting
+// vessels. What is measured on a brew day is per turn, on
+// BrewTurnMeasurements.
 type Measurements struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Volumes, roughly in process order.
 	//
-	// NOTE: two pairs here overlap and the difference is not written down
-	// anywhere. `boil_volume` and `pre_boil_volume` are separate labelled fields
-	// in the pre-boil group; `bottling_volume` is collected at conditioning and
-	// `packaging_volume` at completion. Both pairs are live, so neither can just
-	// be dropped, but which one a brewer should fill in is undocumented.
-	BoilVolume           *VolumeType `protobuf:"bytes,1,opt,name=boil_volume,json=boilVolume,proto3" json:"boil_volume,omitempty"`
-	PreBoilVolume        *VolumeType `protobuf:"bytes,2,opt,name=pre_boil_volume,json=preBoilVolume,proto3" json:"pre_boil_volume,omitempty"`
-	PostBoilKettleVolume *VolumeType `protobuf:"bytes,3,opt,name=post_boil_kettle_volume,json=postBoilKettleVolume,proto3" json:"post_boil_kettle_volume,omitempty"`
-	BatchVolume          *VolumeType `protobuf:"bytes,4,opt,name=batch_volume,json=batchVolume,proto3" json:"batch_volume,omitempty"`
-	FermenterVolume      *VolumeType `protobuf:"bytes,5,opt,name=fermenter_volume,json=fermenterVolume,proto3" json:"fermenter_volume,omitempty"`
-	FermenterTopup       *VolumeType `protobuf:"bytes,6,opt,name=fermenter_topup,json=fermenterTopup,proto3" json:"fermenter_topup,omitempty"`
-	BottlingVolume       *VolumeType `protobuf:"bytes,7,opt,name=bottling_volume,json=bottlingVolume,proto3" json:"bottling_volume,omitempty"`
-	PackagingVolume      *VolumeType `protobuf:"bytes,8,opt,name=packaging_volume,json=packagingVolume,proto3" json:"packaging_volume,omitempty"`
-	BoilOffPerHour       *VolumeType `protobuf:"bytes,9,opt,name=boil_off_per_hour,json=boilOffPerHour,proto3" json:"boil_off_per_hour,omitempty"`
-	// Gravities, in process order.
-	//
-	// `first_wort_gravity` is the first runnings, before any sparge is collected.
-	// Read together with pre_boil_gravity it separates conversion in the tun from
-	// how well the grain bed was rinsed — the measurement
-	// `conversion_efficiency` needs.
-	FirstWortGravity *GravityType `protobuf:"bytes,10,opt,name=first_wort_gravity,json=firstWortGravity,proto3" json:"first_wort_gravity,omitempty"`
-	PreBoilGravity   *GravityType `protobuf:"bytes,11,opt,name=pre_boil_gravity,json=preBoilGravity,proto3" json:"pre_boil_gravity,omitempty"`
-	PostBoilGravity  *GravityType `protobuf:"bytes,12,opt,name=post_boil_gravity,json=postBoilGravity,proto3" json:"post_boil_gravity,omitempty"`
-	OriginalGravity  *GravityType `protobuf:"bytes,13,opt,name=original_gravity,json=originalGravity,proto3" json:"original_gravity,omitempty"`
-	FinalGravity     *GravityType `protobuf:"bytes,14,opt,name=final_gravity,json=finalGravity,proto3" json:"final_gravity,omitempty"`
-	// All four halves of beerproto.EfficiencyType. Brewhouse plans every one of
-	// them, and this used to measure only mash and brewhouse, which made the
-	// other two impossible to check against the plan. Lauter is what other tools
-	// call kettle efficiency.
-	ConversionEfficiency *PercentType `protobuf:"bytes,15,opt,name=conversion_efficiency,json=conversionEfficiency,proto3" json:"conversion_efficiency,omitempty"`
-	LauterEfficiency     *PercentType `protobuf:"bytes,16,opt,name=lauter_efficiency,json=lauterEfficiency,proto3" json:"lauter_efficiency,omitempty"`
-	MashEfficiency       *PercentType `protobuf:"bytes,17,opt,name=mash_efficiency,json=mashEfficiency,proto3" json:"mash_efficiency,omitempty"`
-	BrewhouseEfficiency  *PercentType `protobuf:"bytes,18,opt,name=brewhouse_efficiency,json=brewhouseEfficiency,proto3" json:"brewhouse_efficiency,omitempty"`
-	AlcoholByVolume      *PercentType `protobuf:"bytes,19,opt,name=alcohol_by_volume,json=alcoholByVolume,proto3" json:"alcohol_by_volume,omitempty"`
-	Attenuation          *PercentType `protobuf:"bytes,20,opt,name=attenuation,proto3" json:"attenuation,omitempty"`
-	Color                *ColorType   `protobuf:"bytes,21,opt,name=color,proto3" json:"color,omitempty"`
+	// NOTE: `bottling_volume` is collected at conditioning and
+	// `packaging_volume` at completion. Both are live, so neither can just be
+	// dropped, but which one a brewer should fill in is undocumented.
+	BatchVolume *VolumeType `protobuf:"bytes,4,opt,name=batch_volume,json=batchVolume,proto3" json:"batch_volume,omitempty"`
+	// Into the fermenting vessels, every turn together.
+	FermenterVolume *VolumeType `protobuf:"bytes,5,opt,name=fermenter_volume,json=fermenterVolume,proto3" json:"fermenter_volume,omitempty"`
+	FermenterTopup  *VolumeType `protobuf:"bytes,6,opt,name=fermenter_topup,json=fermenterTopup,proto3" json:"fermenter_topup,omitempty"`
+	BottlingVolume  *VolumeType `protobuf:"bytes,7,opt,name=bottling_volume,json=bottlingVolume,proto3" json:"bottling_volume,omitempty"`
+	PackagingVolume *VolumeType `protobuf:"bytes,8,opt,name=packaging_volume,json=packagingVolume,proto3" json:"packaging_volume,omitempty"`
+	// The turns mixed in the fermenting vessels. Each turn's own is on
+	// BrewTurnMeasurements.
+	OriginalGravity *GravityType `protobuf:"bytes,13,opt,name=original_gravity,json=originalGravity,proto3" json:"original_gravity,omitempty"`
+	FinalGravity    *GravityType `protobuf:"bytes,14,opt,name=final_gravity,json=finalGravity,proto3" json:"final_gravity,omitempty"`
+	AlcoholByVolume *PercentType `protobuf:"bytes,19,opt,name=alcohol_by_volume,json=alcoholByVolume,proto3" json:"alcohol_by_volume,omitempty"`
+	Attenuation     *PercentType `protobuf:"bytes,20,opt,name=attenuation,proto3" json:"attenuation,omitempty"`
+	Color           *ColorType   `protobuf:"bytes,21,opt,name=color,proto3" json:"color,omitempty"`
 	// Measured bitterness — a lab assay, not a formula result. The recipe's IBU
 	// is a prediction and belongs to the recipe, and `adjusted_recipe` only ever
 	// holds design changes, so neither is a place to write down what came back
 	// from the lab. Expect it empty on most batches.
 	Bitterness *BitternessType `protobuf:"bytes,22,opt,name=bitterness,proto3" json:"bitterness,omitempty"`
-	MashPh     *AcidityType    `protobuf:"bytes,23,opt,name=mash_ph,json=mashPh,proto3" json:"mash_ph,omitempty"`
 	// Measured counterpart to RecipeType.beer_ph, which was a target with nothing
 	// to compare against.
-	BeerPh *AcidityType `protobuf:"bytes,24,opt,name=beer_ph,json=beerPh,proto3" json:"beer_ph,omitempty"`
-	// What the boil actually ran for, as against the brewhouse's planned
-	// boil_time. Drives the real boil-off rate.
-	BoilTime               *TimeType        `protobuf:"bytes,25,opt,name=boil_time,json=boilTime,proto3" json:"boil_time,omitempty"`
+	BeerPh                 *AcidityType     `protobuf:"bytes,24,opt,name=beer_ph,json=beerPh,proto3" json:"beer_ph,omitempty"`
 	CarbonationTemperature *TemperatureType `protobuf:"bytes,26,opt,name=carbonation_temperature,json=carbonationTemperature,proto3" json:"carbonation_temperature,omitempty"`
 	// Titratable acidity, off a titration rather than a meter.
 	//
@@ -1255,7 +1672,7 @@ type Measurements struct {
 
 func (x *Measurements) Reset() {
 	*x = Measurements{}
-	mi := &file_beerproto_v1_batch_proto_msgTypes[9]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1267,7 +1684,7 @@ func (x *Measurements) String() string {
 func (*Measurements) ProtoMessage() {}
 
 func (x *Measurements) ProtoReflect() protoreflect.Message {
-	mi := &file_beerproto_v1_batch_proto_msgTypes[9]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1280,28 +1697,7 @@ func (x *Measurements) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Measurements.ProtoReflect.Descriptor instead.
 func (*Measurements) Descriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *Measurements) GetBoilVolume() *VolumeType {
-	if x != nil {
-		return x.BoilVolume
-	}
-	return nil
-}
-
-func (x *Measurements) GetPreBoilVolume() *VolumeType {
-	if x != nil {
-		return x.PreBoilVolume
-	}
-	return nil
-}
-
-func (x *Measurements) GetPostBoilKettleVolume() *VolumeType {
-	if x != nil {
-		return x.PostBoilKettleVolume
-	}
-	return nil
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *Measurements) GetBatchVolume() *VolumeType {
@@ -1339,34 +1735,6 @@ func (x *Measurements) GetPackagingVolume() *VolumeType {
 	return nil
 }
 
-func (x *Measurements) GetBoilOffPerHour() *VolumeType {
-	if x != nil {
-		return x.BoilOffPerHour
-	}
-	return nil
-}
-
-func (x *Measurements) GetFirstWortGravity() *GravityType {
-	if x != nil {
-		return x.FirstWortGravity
-	}
-	return nil
-}
-
-func (x *Measurements) GetPreBoilGravity() *GravityType {
-	if x != nil {
-		return x.PreBoilGravity
-	}
-	return nil
-}
-
-func (x *Measurements) GetPostBoilGravity() *GravityType {
-	if x != nil {
-		return x.PostBoilGravity
-	}
-	return nil
-}
-
 func (x *Measurements) GetOriginalGravity() *GravityType {
 	if x != nil {
 		return x.OriginalGravity
@@ -1377,34 +1745,6 @@ func (x *Measurements) GetOriginalGravity() *GravityType {
 func (x *Measurements) GetFinalGravity() *GravityType {
 	if x != nil {
 		return x.FinalGravity
-	}
-	return nil
-}
-
-func (x *Measurements) GetConversionEfficiency() *PercentType {
-	if x != nil {
-		return x.ConversionEfficiency
-	}
-	return nil
-}
-
-func (x *Measurements) GetLauterEfficiency() *PercentType {
-	if x != nil {
-		return x.LauterEfficiency
-	}
-	return nil
-}
-
-func (x *Measurements) GetMashEfficiency() *PercentType {
-	if x != nil {
-		return x.MashEfficiency
-	}
-	return nil
-}
-
-func (x *Measurements) GetBrewhouseEfficiency() *PercentType {
-	if x != nil {
-		return x.BrewhouseEfficiency
 	}
 	return nil
 }
@@ -1437,23 +1777,9 @@ func (x *Measurements) GetBitterness() *BitternessType {
 	return nil
 }
 
-func (x *Measurements) GetMashPh() *AcidityType {
-	if x != nil {
-		return x.MashPh
-	}
-	return nil
-}
-
 func (x *Measurements) GetBeerPh() *AcidityType {
 	if x != nil {
 		return x.BeerPh
-	}
-	return nil
-}
-
-func (x *Measurements) GetBoilTime() *TimeType {
-	if x != nil {
-		return x.BoilTime
 	}
 	return nil
 }
@@ -1484,9 +1810,12 @@ func (x *Measurements) GetTitratableAcidity() *TitratableAcidityType {
 // the pre-boil figures, which depend on the system the beer is brewed on and
 // so cannot belong to a recipe at all.
 //
-// Written once, when the batch is brewed, and never recomputed — which is the
+// Held per BrewTurn, because the pre-boil figures and the mash pH depend on
+// the vessels that turn is brewed in.
+//
+// Written once, when the turn is brewed, and never recomputed — which is the
 // whole point. Every figure here depends on a formula choice, and re-deriving
-// them later against different choices silently rewrites what the batch
+// them later against different choices silently rewrites what the turn
 // predicted on the day, destroying the one comparison a batch record exists to
 // support.
 type Estimates struct {
@@ -1506,7 +1835,7 @@ type Estimates struct {
 
 func (x *Estimates) Reset() {
 	*x = Estimates{}
-	mi := &file_beerproto_v1_batch_proto_msgTypes[10]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1518,7 +1847,7 @@ func (x *Estimates) String() string {
 func (*Estimates) ProtoMessage() {}
 
 func (x *Estimates) ProtoReflect() protoreflect.Message {
-	mi := &file_beerproto_v1_batch_proto_msgTypes[10]
+	mi := &file_beerproto_v1_batch_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1531,7 +1860,7 @@ func (x *Estimates) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Estimates.ProtoReflect.Descriptor instead.
 func (*Estimates) Descriptor() ([]byte, []int) {
-	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{10}
+	return file_beerproto_v1_batch_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *Estimates) GetPreBoilVolume() *VolumeType {
@@ -1580,21 +1909,57 @@ const file_beerproto_v1_batch_proto_rawDesc = "" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x14\n" +
 	"\x05batch\x18\x04 \x01(\rR\x05batch\x12.\n" +
 	"\x04date\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\x04date\x125\n" +
-	"\x06status\x18\x06 \x01(\x0e2\x1d.beerproto.v1.BatchStatusTypeR\x06status\x12\x1b\n" +
-	"\tbrew_step\x18\a \x01(\rR\bbrewStep\x129\n" +
+	"\x06status\x18\x06 \x01(\x0e2\x1d.beerproto.v1.BatchStatusTypeR\x06status\x129\n" +
 	"\tequipment\x18\b \x01(\v2\x1b.beerproto.v1.EquipmentTypeR\tequipment\x121\n" +
 	"\bstarters\x18\t \x03(\v2\x15.beerproto.v1.StarterR\bstarters\x12e\n" +
 	"\x19water_adjustment_strategy\x18\n" +
-	" \x01(\x0e2).beerproto.v1.WaterAdjustmentStrategyTypeR\x17waterAdjustmentStrategy\x12N\n" +
-	"\x13mash_acid_additions\x18\v \x03(\v2\x1e.beerproto.v1.MashAcidAdditionR\x11mashAcidAdditions\x12T\n" +
+	" \x01(\x0e2).beerproto.v1.WaterAdjustmentStrategyTypeR\x17waterAdjustmentStrategy\x12T\n" +
 	"\x14fermentation_profile\x18\f \x01(\v2!.beerproto.v1.FermentationProfileR\x13fermentationProfile\x12>\n" +
-	"\fmeasurements\x18\r \x01(\v2\x1a.beerproto.v1.MeasurementsR\fmeasurements\x125\n" +
-	"\testimates\x18\x0e \x01(\v2\x17.beerproto.v1.EstimatesR\testimates\x12%\n" +
+	"\fmeasurements\x18\r \x01(\v2\x1a.beerproto.v1.MeasurementsR\fmeasurements\x12%\n" +
 	"\x04logs\x18\x0f \x03(\v2\x11.beerproto.v1.LogR\x04logs\x12\x14\n" +
 	"\x05notes\x18\x10 \x01(\tR\x05notes\x12\x16\n" +
 	"\x06rating\x18\x11 \x01(\x01R\x06rating\x12:\n" +
 	"\n" +
-	"wine_style\x18\x12 \x01(\x0e2\x1b.beerproto.v1.WineStyleTypeR\twineStyle\"\xf1\x02\n" +
+	"wine_style\x18\x12 \x01(\x0e2\x1b.beerproto.v1.WineStyleTypeR\twineStyle\x128\n" +
+	"\vvessel_uses\x18\x13 \x03(\v2\x17.beerproto.v1.VesselUseR\n" +
+	"vesselUses\x12,\n" +
+	"\x05turns\x18\x14 \x03(\v2\x16.beerproto.v1.BrewTurnR\x05turns\x12:\n" +
+	"\ttransfers\x18\x15 \x03(\v2\x1c.beerproto.v1.VesselTransferR\ttransfers\"\xaf\x03\n" +
+	"\bBrewTurn\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x127\n" +
+	"\tbrew_date\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\bbrewDate\x128\n" +
+	"\vvessel_uses\x18\x03 \x03(\v2\x17.beerproto.v1.VesselUseR\n" +
+	"vesselUses\x12\x1b\n" +
+	"\tbrew_step\x18\x04 \x01(\rR\bbrewStep\x12F\n" +
+	"\fmeasurements\x18\x05 \x01(\v2\".beerproto.v1.BrewTurnMeasurementsR\fmeasurements\x124\n" +
+	"\x06status\x18\x06 \x01(\x0e2\x1c.beerproto.v1.BrewTurnStatusR\x06status\x12N\n" +
+	"\x13mash_acid_additions\x18\a \x03(\v2\x1e.beerproto.v1.MashAcidAdditionR\x11mashAcidAdditions\x125\n" +
+	"\testimates\x18\b \x01(\v2\x17.beerproto.v1.EstimatesR\testimates\"\x9c\b\n" +
+	"\x14BrewTurnMeasurements\x129\n" +
+	"\vboil_volume\x18\x01 \x01(\v2\x18.beerproto.v1.VolumeTypeR\n" +
+	"boilVolume\x12@\n" +
+	"\x0fpre_boil_volume\x18\x02 \x01(\v2\x18.beerproto.v1.VolumeTypeR\rpreBoilVolume\x12O\n" +
+	"\x17post_boil_kettle_volume\x18\x03 \x01(\v2\x18.beerproto.v1.VolumeTypeR\x14postBoilKettleVolume\x12C\n" +
+	"\x11boil_off_per_hour\x18\x04 \x01(\v2\x18.beerproto.v1.VolumeTypeR\x0eboilOffPerHour\x12C\n" +
+	"\x10fermenter_volume\x18\x05 \x01(\v2\x18.beerproto.v1.VolumeTypeR\x0ffermenterVolume\x12G\n" +
+	"\x12first_wort_gravity\x18\x06 \x01(\v2\x19.beerproto.v1.GravityTypeR\x10firstWortGravity\x12C\n" +
+	"\x10pre_boil_gravity\x18\a \x01(\v2\x19.beerproto.v1.GravityTypeR\x0epreBoilGravity\x12E\n" +
+	"\x11post_boil_gravity\x18\b \x01(\v2\x19.beerproto.v1.GravityTypeR\x0fpostBoilGravity\x12D\n" +
+	"\x10original_gravity\x18\t \x01(\v2\x19.beerproto.v1.GravityTypeR\x0foriginalGravity\x12N\n" +
+	"\x15conversion_efficiency\x18\n" +
+	" \x01(\v2\x19.beerproto.v1.PercentTypeR\x14conversionEfficiency\x12F\n" +
+	"\x11lauter_efficiency\x18\v \x01(\v2\x19.beerproto.v1.PercentTypeR\x10lauterEfficiency\x12B\n" +
+	"\x0fmash_efficiency\x18\f \x01(\v2\x19.beerproto.v1.PercentTypeR\x0emashEfficiency\x12L\n" +
+	"\x14brewhouse_efficiency\x18\r \x01(\v2\x19.beerproto.v1.PercentTypeR\x13brewhouseEfficiency\x122\n" +
+	"\amash_ph\x18\x0e \x01(\v2\x19.beerproto.v1.AcidityTypeR\x06mashPh\x123\n" +
+	"\tboil_time\x18\x0f \x01(\v2\x16.beerproto.v1.TimeTypeR\bboilTime\"\xf0\x01\n" +
+	"\x0eVesselTransfer\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
+	"\rfrom_item_ids\x18\x02 \x03(\tR\vfromItemIds\x12\x1e\n" +
+	"\vto_item_ids\x18\x03 \x03(\tR\ttoItemIds\x12*\n" +
+	"\x02at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\x02at\x120\n" +
+	"\x06volume\x18\x05 \x01(\v2\x18.beerproto.v1.VolumeTypeR\x06volume\x12,\n" +
+	"\x04loss\x18\x06 \x01(\v2\x18.beerproto.v1.VolumeTypeR\x04loss\"\xf1\x02\n" +
 	"\x10MashAcidAddition\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12*\n" +
 	"\x04acid\x18\x02 \x01(\x0e2\x16.beerproto.v1.AcidTypeR\x04acid\x12\x16\n" +
@@ -1653,37 +2018,22 @@ const file_beerproto_v1_batch_proto_rawDesc = "" +
 	"\x05aroma\x18\x06 \x01(\x01R\x05aroma\"\xa1\x01\n" +
 	"\x13FermentationProfile\x12I\n" +
 	"\x12fermentation_start\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x11fermentationStart\x12?\n" +
-	"\rbottling_date\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\fbottlingDate\"\xad\x0e\n" +
-	"\fMeasurements\x129\n" +
-	"\vboil_volume\x18\x01 \x01(\v2\x18.beerproto.v1.VolumeTypeR\n" +
-	"boilVolume\x12@\n" +
-	"\x0fpre_boil_volume\x18\x02 \x01(\v2\x18.beerproto.v1.VolumeTypeR\rpreBoilVolume\x12O\n" +
-	"\x17post_boil_kettle_volume\x18\x03 \x01(\v2\x18.beerproto.v1.VolumeTypeR\x14postBoilKettleVolume\x12;\n" +
+	"\rbottling_date\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\fbottlingDate\"\xb2\a\n" +
+	"\fMeasurements\x12;\n" +
 	"\fbatch_volume\x18\x04 \x01(\v2\x18.beerproto.v1.VolumeTypeR\vbatchVolume\x12C\n" +
 	"\x10fermenter_volume\x18\x05 \x01(\v2\x18.beerproto.v1.VolumeTypeR\x0ffermenterVolume\x12A\n" +
 	"\x0ffermenter_topup\x18\x06 \x01(\v2\x18.beerproto.v1.VolumeTypeR\x0efermenterTopup\x12A\n" +
 	"\x0fbottling_volume\x18\a \x01(\v2\x18.beerproto.v1.VolumeTypeR\x0ebottlingVolume\x12C\n" +
-	"\x10packaging_volume\x18\b \x01(\v2\x18.beerproto.v1.VolumeTypeR\x0fpackagingVolume\x12C\n" +
-	"\x11boil_off_per_hour\x18\t \x01(\v2\x18.beerproto.v1.VolumeTypeR\x0eboilOffPerHour\x12G\n" +
-	"\x12first_wort_gravity\x18\n" +
-	" \x01(\v2\x19.beerproto.v1.GravityTypeR\x10firstWortGravity\x12C\n" +
-	"\x10pre_boil_gravity\x18\v \x01(\v2\x19.beerproto.v1.GravityTypeR\x0epreBoilGravity\x12E\n" +
-	"\x11post_boil_gravity\x18\f \x01(\v2\x19.beerproto.v1.GravityTypeR\x0fpostBoilGravity\x12D\n" +
+	"\x10packaging_volume\x18\b \x01(\v2\x18.beerproto.v1.VolumeTypeR\x0fpackagingVolume\x12D\n" +
 	"\x10original_gravity\x18\r \x01(\v2\x19.beerproto.v1.GravityTypeR\x0foriginalGravity\x12>\n" +
-	"\rfinal_gravity\x18\x0e \x01(\v2\x19.beerproto.v1.GravityTypeR\ffinalGravity\x12N\n" +
-	"\x15conversion_efficiency\x18\x0f \x01(\v2\x19.beerproto.v1.PercentTypeR\x14conversionEfficiency\x12F\n" +
-	"\x11lauter_efficiency\x18\x10 \x01(\v2\x19.beerproto.v1.PercentTypeR\x10lauterEfficiency\x12B\n" +
-	"\x0fmash_efficiency\x18\x11 \x01(\v2\x19.beerproto.v1.PercentTypeR\x0emashEfficiency\x12L\n" +
-	"\x14brewhouse_efficiency\x18\x12 \x01(\v2\x19.beerproto.v1.PercentTypeR\x13brewhouseEfficiency\x12E\n" +
+	"\rfinal_gravity\x18\x0e \x01(\v2\x19.beerproto.v1.GravityTypeR\ffinalGravity\x12E\n" +
 	"\x11alcohol_by_volume\x18\x13 \x01(\v2\x19.beerproto.v1.PercentTypeR\x0falcoholByVolume\x12;\n" +
 	"\vattenuation\x18\x14 \x01(\v2\x19.beerproto.v1.PercentTypeR\vattenuation\x12-\n" +
 	"\x05color\x18\x15 \x01(\v2\x17.beerproto.v1.ColorTypeR\x05color\x12<\n" +
 	"\n" +
 	"bitterness\x18\x16 \x01(\v2\x1c.beerproto.v1.BitternessTypeR\n" +
 	"bitterness\x122\n" +
-	"\amash_ph\x18\x17 \x01(\v2\x19.beerproto.v1.AcidityTypeR\x06mashPh\x122\n" +
-	"\abeer_ph\x18\x18 \x01(\v2\x19.beerproto.v1.AcidityTypeR\x06beerPh\x123\n" +
-	"\tboil_time\x18\x19 \x01(\v2\x16.beerproto.v1.TimeTypeR\bboilTime\x12V\n" +
+	"\abeer_ph\x18\x18 \x01(\v2\x19.beerproto.v1.AcidityTypeR\x06beerPh\x12V\n" +
 	"\x17carbonation_temperature\x18\x1a \x01(\v2\x1d.beerproto.v1.TemperatureTypeR\x16carbonationTemperature\x12R\n" +
 	"\x12titratable_acidity\x18\x1b \x01(\v2#.beerproto.v1.TitratableAcidityTypeR\x11titratableAcidity\"\xc3\x02\n" +
 	"\tEstimates\x12@\n" +
@@ -1693,7 +2043,12 @@ const file_beerproto_v1_batch_proto_rawDesc = "" +
 	"bitterness\x18\x03 \x01(\v2\x1c.beerproto.v1.BitternessTypeR\n" +
 	"bitterness\x122\n" +
 	"\amash_ph\x18\x04 \x01(\v2\x19.beerproto.v1.AcidityTypeR\x06mashPh\x12=\n" +
-	"\rmash_ph_model\x18\x05 \x01(\x0e2\x19.beerproto.v1.MashPhModelR\vmashPhModel*~\n" +
+	"\rmash_ph_model\x18\x05 \x01(\x0e2\x19.beerproto.v1.MashPhModelR\vmashPhModel*\x89\x01\n" +
+	"\x0eBrewTurnStatus\x12 \n" +
+	"\x1cBREW_TURN_STATUS_UNSPECIFIED\x10\x00\x12\x1c\n" +
+	"\x18BREW_TURN_STATUS_PLANNED\x10\x01\x12\x1c\n" +
+	"\x18BREW_TURN_STATUS_BREWING\x10\x02\x12\x19\n" +
+	"\x15BREW_TURN_STATUS_DONE\x10\x03*~\n" +
 	"\rWineStyleType\x12\x1f\n" +
 	"\x1bWINE_STYLE_TYPE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13WINE_STYLE_TYPE_RED\x10\x01\x12\x19\n" +
@@ -1736,119 +2091,136 @@ func file_beerproto_v1_batch_proto_rawDescGZIP() []byte {
 	return file_beerproto_v1_batch_proto_rawDescData
 }
 
-var file_beerproto_v1_batch_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_beerproto_v1_batch_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_beerproto_v1_batch_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
+var file_beerproto_v1_batch_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_beerproto_v1_batch_proto_goTypes = []any{
-	(WineStyleType)(0),               // 0: beerproto.v1.WineStyleType
-	(BatchStatusType)(0),             // 1: beerproto.v1.BatchStatusType
-	(WaterAdjustmentStrategyType)(0), // 2: beerproto.v1.WaterAdjustmentStrategyType
-	(MashAcidBasis)(0),               // 3: beerproto.v1.MashAcidBasis
-	(GrowthModel)(0),                 // 4: beerproto.v1.GrowthModel
-	(*Batch)(nil),                    // 5: beerproto.v1.Batch
-	(*MashAcidAddition)(nil),         // 6: beerproto.v1.MashAcidAddition
-	(*Starter)(nil),                  // 7: beerproto.v1.Starter
-	(*StarterStep)(nil),              // 8: beerproto.v1.StarterStep
-	(*StepRate)(nil),                 // 9: beerproto.v1.StepRate
-	(*CulturePitchRate)(nil),         // 10: beerproto.v1.CulturePitchRate
-	(*Log)(nil),                      // 11: beerproto.v1.Log
-	(*Taste)(nil),                    // 12: beerproto.v1.Taste
-	(*FermentationProfile)(nil),      // 13: beerproto.v1.FermentationProfile
-	(*Measurements)(nil),             // 14: beerproto.v1.Measurements
-	(*Estimates)(nil),                // 15: beerproto.v1.Estimates
-	(*timestamppb.Timestamp)(nil),    // 16: google.protobuf.Timestamp
-	(*EquipmentType)(nil),            // 17: beerproto.v1.EquipmentType
-	(AcidType)(0),                    // 18: beerproto.v1.AcidType
-	(*AcidityType)(nil),              // 19: beerproto.v1.AcidityType
-	(*VolumeType)(nil),               // 20: beerproto.v1.VolumeType
-	(*PitchRateType)(nil),            // 21: beerproto.v1.PitchRateType
-	(*GravityType)(nil),              // 22: beerproto.v1.GravityType
-	(*MassType)(nil),                 // 23: beerproto.v1.MassType
-	(*CellCountType)(nil),            // 24: beerproto.v1.CellCountType
+	(BrewTurnStatus)(0),              // 0: beerproto.v1.BrewTurnStatus
+	(WineStyleType)(0),               // 1: beerproto.v1.WineStyleType
+	(BatchStatusType)(0),             // 2: beerproto.v1.BatchStatusType
+	(WaterAdjustmentStrategyType)(0), // 3: beerproto.v1.WaterAdjustmentStrategyType
+	(MashAcidBasis)(0),               // 4: beerproto.v1.MashAcidBasis
+	(GrowthModel)(0),                 // 5: beerproto.v1.GrowthModel
+	(*Batch)(nil),                    // 6: beerproto.v1.Batch
+	(*BrewTurn)(nil),                 // 7: beerproto.v1.BrewTurn
+	(*BrewTurnMeasurements)(nil),     // 8: beerproto.v1.BrewTurnMeasurements
+	(*VesselTransfer)(nil),           // 9: beerproto.v1.VesselTransfer
+	(*MashAcidAddition)(nil),         // 10: beerproto.v1.MashAcidAddition
+	(*Starter)(nil),                  // 11: beerproto.v1.Starter
+	(*StarterStep)(nil),              // 12: beerproto.v1.StarterStep
+	(*StepRate)(nil),                 // 13: beerproto.v1.StepRate
+	(*CulturePitchRate)(nil),         // 14: beerproto.v1.CulturePitchRate
+	(*Log)(nil),                      // 15: beerproto.v1.Log
+	(*Taste)(nil),                    // 16: beerproto.v1.Taste
+	(*FermentationProfile)(nil),      // 17: beerproto.v1.FermentationProfile
+	(*Measurements)(nil),             // 18: beerproto.v1.Measurements
+	(*Estimates)(nil),                // 19: beerproto.v1.Estimates
+	(*timestamppb.Timestamp)(nil),    // 20: google.protobuf.Timestamp
+	(*EquipmentType)(nil),            // 21: beerproto.v1.EquipmentType
+	(*VesselUse)(nil),                // 22: beerproto.v1.VesselUse
+	(*VolumeType)(nil),               // 23: beerproto.v1.VolumeType
+	(*GravityType)(nil),              // 24: beerproto.v1.GravityType
 	(*PercentType)(nil),              // 25: beerproto.v1.PercentType
-	(*TemperatureType)(nil),          // 26: beerproto.v1.TemperatureType
-	(*ColorType)(nil),                // 27: beerproto.v1.ColorType
-	(*BitternessType)(nil),           // 28: beerproto.v1.BitternessType
-	(*TimeType)(nil),                 // 29: beerproto.v1.TimeType
-	(*TitratableAcidityType)(nil),    // 30: beerproto.v1.TitratableAcidityType
-	(MashPhModel)(0),                 // 31: beerproto.v1.MashPhModel
+	(*AcidityType)(nil),              // 26: beerproto.v1.AcidityType
+	(*TimeType)(nil),                 // 27: beerproto.v1.TimeType
+	(AcidType)(0),                    // 28: beerproto.v1.AcidType
+	(*PitchRateType)(nil),            // 29: beerproto.v1.PitchRateType
+	(*MassType)(nil),                 // 30: beerproto.v1.MassType
+	(*CellCountType)(nil),            // 31: beerproto.v1.CellCountType
+	(*TemperatureType)(nil),          // 32: beerproto.v1.TemperatureType
+	(*ColorType)(nil),                // 33: beerproto.v1.ColorType
+	(*BitternessType)(nil),           // 34: beerproto.v1.BitternessType
+	(*TitratableAcidityType)(nil),    // 35: beerproto.v1.TitratableAcidityType
+	(MashPhModel)(0),                 // 36: beerproto.v1.MashPhModel
 }
 var file_beerproto_v1_batch_proto_depIdxs = []int32{
-	16, // 0: beerproto.v1.Batch.date:type_name -> google.protobuf.Timestamp
-	1,  // 1: beerproto.v1.Batch.status:type_name -> beerproto.v1.BatchStatusType
-	17, // 2: beerproto.v1.Batch.equipment:type_name -> beerproto.v1.EquipmentType
-	7,  // 3: beerproto.v1.Batch.starters:type_name -> beerproto.v1.Starter
-	2,  // 4: beerproto.v1.Batch.water_adjustment_strategy:type_name -> beerproto.v1.WaterAdjustmentStrategyType
-	6,  // 5: beerproto.v1.Batch.mash_acid_additions:type_name -> beerproto.v1.MashAcidAddition
-	13, // 6: beerproto.v1.Batch.fermentation_profile:type_name -> beerproto.v1.FermentationProfile
-	14, // 7: beerproto.v1.Batch.measurements:type_name -> beerproto.v1.Measurements
-	15, // 8: beerproto.v1.Batch.estimates:type_name -> beerproto.v1.Estimates
-	11, // 9: beerproto.v1.Batch.logs:type_name -> beerproto.v1.Log
-	0,  // 10: beerproto.v1.Batch.wine_style:type_name -> beerproto.v1.WineStyleType
-	18, // 11: beerproto.v1.MashAcidAddition.acid:type_name -> beerproto.v1.AcidType
-	19, // 12: beerproto.v1.MashAcidAddition.target_ph:type_name -> beerproto.v1.AcidityType
-	19, // 13: beerproto.v1.MashAcidAddition.from_ph:type_name -> beerproto.v1.AcidityType
-	3,  // 14: beerproto.v1.MashAcidAddition.basis:type_name -> beerproto.v1.MashAcidBasis
-	20, // 15: beerproto.v1.MashAcidAddition.volume:type_name -> beerproto.v1.VolumeType
-	16, // 16: beerproto.v1.MashAcidAddition.confirmed:type_name -> google.protobuf.Timestamp
-	8,  // 17: beerproto.v1.Starter.steps:type_name -> beerproto.v1.StarterStep
-	21, // 18: beerproto.v1.Starter.pitch_rate:type_name -> beerproto.v1.PitchRateType
-	16, // 19: beerproto.v1.Starter.yeast_date:type_name -> google.protobuf.Timestamp
-	10, // 20: beerproto.v1.Starter.pitch:type_name -> beerproto.v1.CulturePitchRate
-	20, // 21: beerproto.v1.StarterStep.starter_size:type_name -> beerproto.v1.VolumeType
-	22, // 22: beerproto.v1.StarterStep.gravity:type_name -> beerproto.v1.GravityType
-	4,  // 23: beerproto.v1.StarterStep.model:type_name -> beerproto.v1.GrowthModel
-	23, // 24: beerproto.v1.StepRate.dme:type_name -> beerproto.v1.MassType
-	24, // 25: beerproto.v1.StepRate.ending_count:type_name -> beerproto.v1.CellCountType
-	21, // 26: beerproto.v1.StepRate.pitch_rate:type_name -> beerproto.v1.PitchRateType
-	24, // 27: beerproto.v1.CulturePitchRate.target_pitch_rate_cells:type_name -> beerproto.v1.CellCountType
-	24, // 28: beerproto.v1.CulturePitchRate.cells_available:type_name -> beerproto.v1.CellCountType
-	24, // 29: beerproto.v1.CulturePitchRate.difference:type_name -> beerproto.v1.CellCountType
-	21, // 30: beerproto.v1.CulturePitchRate.pitch_rate_as_is:type_name -> beerproto.v1.PitchRateType
-	25, // 31: beerproto.v1.CulturePitchRate.viability:type_name -> beerproto.v1.PercentType
-	16, // 32: beerproto.v1.Log.date:type_name -> google.protobuf.Timestamp
-	1,  // 33: beerproto.v1.Log.status:type_name -> beerproto.v1.BatchStatusType
-	22, // 34: beerproto.v1.Log.gravity:type_name -> beerproto.v1.GravityType
-	26, // 35: beerproto.v1.Log.temperature:type_name -> beerproto.v1.TemperatureType
-	12, // 36: beerproto.v1.Log.taste:type_name -> beerproto.v1.Taste
-	16, // 37: beerproto.v1.FermentationProfile.fermentation_start:type_name -> google.protobuf.Timestamp
-	16, // 38: beerproto.v1.FermentationProfile.bottling_date:type_name -> google.protobuf.Timestamp
-	20, // 39: beerproto.v1.Measurements.boil_volume:type_name -> beerproto.v1.VolumeType
-	20, // 40: beerproto.v1.Measurements.pre_boil_volume:type_name -> beerproto.v1.VolumeType
-	20, // 41: beerproto.v1.Measurements.post_boil_kettle_volume:type_name -> beerproto.v1.VolumeType
-	20, // 42: beerproto.v1.Measurements.batch_volume:type_name -> beerproto.v1.VolumeType
-	20, // 43: beerproto.v1.Measurements.fermenter_volume:type_name -> beerproto.v1.VolumeType
-	20, // 44: beerproto.v1.Measurements.fermenter_topup:type_name -> beerproto.v1.VolumeType
-	20, // 45: beerproto.v1.Measurements.bottling_volume:type_name -> beerproto.v1.VolumeType
-	20, // 46: beerproto.v1.Measurements.packaging_volume:type_name -> beerproto.v1.VolumeType
-	20, // 47: beerproto.v1.Measurements.boil_off_per_hour:type_name -> beerproto.v1.VolumeType
-	22, // 48: beerproto.v1.Measurements.first_wort_gravity:type_name -> beerproto.v1.GravityType
-	22, // 49: beerproto.v1.Measurements.pre_boil_gravity:type_name -> beerproto.v1.GravityType
-	22, // 50: beerproto.v1.Measurements.post_boil_gravity:type_name -> beerproto.v1.GravityType
-	22, // 51: beerproto.v1.Measurements.original_gravity:type_name -> beerproto.v1.GravityType
-	22, // 52: beerproto.v1.Measurements.final_gravity:type_name -> beerproto.v1.GravityType
-	25, // 53: beerproto.v1.Measurements.conversion_efficiency:type_name -> beerproto.v1.PercentType
-	25, // 54: beerproto.v1.Measurements.lauter_efficiency:type_name -> beerproto.v1.PercentType
-	25, // 55: beerproto.v1.Measurements.mash_efficiency:type_name -> beerproto.v1.PercentType
-	25, // 56: beerproto.v1.Measurements.brewhouse_efficiency:type_name -> beerproto.v1.PercentType
-	25, // 57: beerproto.v1.Measurements.alcohol_by_volume:type_name -> beerproto.v1.PercentType
-	25, // 58: beerproto.v1.Measurements.attenuation:type_name -> beerproto.v1.PercentType
-	27, // 59: beerproto.v1.Measurements.color:type_name -> beerproto.v1.ColorType
-	28, // 60: beerproto.v1.Measurements.bitterness:type_name -> beerproto.v1.BitternessType
-	19, // 61: beerproto.v1.Measurements.mash_ph:type_name -> beerproto.v1.AcidityType
-	19, // 62: beerproto.v1.Measurements.beer_ph:type_name -> beerproto.v1.AcidityType
-	29, // 63: beerproto.v1.Measurements.boil_time:type_name -> beerproto.v1.TimeType
-	26, // 64: beerproto.v1.Measurements.carbonation_temperature:type_name -> beerproto.v1.TemperatureType
-	30, // 65: beerproto.v1.Measurements.titratable_acidity:type_name -> beerproto.v1.TitratableAcidityType
-	20, // 66: beerproto.v1.Estimates.pre_boil_volume:type_name -> beerproto.v1.VolumeType
-	22, // 67: beerproto.v1.Estimates.pre_boil_gravity:type_name -> beerproto.v1.GravityType
-	28, // 68: beerproto.v1.Estimates.bitterness:type_name -> beerproto.v1.BitternessType
-	19, // 69: beerproto.v1.Estimates.mash_ph:type_name -> beerproto.v1.AcidityType
-	31, // 70: beerproto.v1.Estimates.mash_ph_model:type_name -> beerproto.v1.MashPhModel
-	71, // [71:71] is the sub-list for method output_type
-	71, // [71:71] is the sub-list for method input_type
-	71, // [71:71] is the sub-list for extension type_name
-	71, // [71:71] is the sub-list for extension extendee
-	0,  // [0:71] is the sub-list for field type_name
+	20, // 0: beerproto.v1.Batch.date:type_name -> google.protobuf.Timestamp
+	2,  // 1: beerproto.v1.Batch.status:type_name -> beerproto.v1.BatchStatusType
+	21, // 2: beerproto.v1.Batch.equipment:type_name -> beerproto.v1.EquipmentType
+	11, // 3: beerproto.v1.Batch.starters:type_name -> beerproto.v1.Starter
+	3,  // 4: beerproto.v1.Batch.water_adjustment_strategy:type_name -> beerproto.v1.WaterAdjustmentStrategyType
+	17, // 5: beerproto.v1.Batch.fermentation_profile:type_name -> beerproto.v1.FermentationProfile
+	18, // 6: beerproto.v1.Batch.measurements:type_name -> beerproto.v1.Measurements
+	15, // 7: beerproto.v1.Batch.logs:type_name -> beerproto.v1.Log
+	1,  // 8: beerproto.v1.Batch.wine_style:type_name -> beerproto.v1.WineStyleType
+	22, // 9: beerproto.v1.Batch.vessel_uses:type_name -> beerproto.v1.VesselUse
+	7,  // 10: beerproto.v1.Batch.turns:type_name -> beerproto.v1.BrewTurn
+	9,  // 11: beerproto.v1.Batch.transfers:type_name -> beerproto.v1.VesselTransfer
+	20, // 12: beerproto.v1.BrewTurn.brew_date:type_name -> google.protobuf.Timestamp
+	22, // 13: beerproto.v1.BrewTurn.vessel_uses:type_name -> beerproto.v1.VesselUse
+	8,  // 14: beerproto.v1.BrewTurn.measurements:type_name -> beerproto.v1.BrewTurnMeasurements
+	0,  // 15: beerproto.v1.BrewTurn.status:type_name -> beerproto.v1.BrewTurnStatus
+	10, // 16: beerproto.v1.BrewTurn.mash_acid_additions:type_name -> beerproto.v1.MashAcidAddition
+	19, // 17: beerproto.v1.BrewTurn.estimates:type_name -> beerproto.v1.Estimates
+	23, // 18: beerproto.v1.BrewTurnMeasurements.boil_volume:type_name -> beerproto.v1.VolumeType
+	23, // 19: beerproto.v1.BrewTurnMeasurements.pre_boil_volume:type_name -> beerproto.v1.VolumeType
+	23, // 20: beerproto.v1.BrewTurnMeasurements.post_boil_kettle_volume:type_name -> beerproto.v1.VolumeType
+	23, // 21: beerproto.v1.BrewTurnMeasurements.boil_off_per_hour:type_name -> beerproto.v1.VolumeType
+	23, // 22: beerproto.v1.BrewTurnMeasurements.fermenter_volume:type_name -> beerproto.v1.VolumeType
+	24, // 23: beerproto.v1.BrewTurnMeasurements.first_wort_gravity:type_name -> beerproto.v1.GravityType
+	24, // 24: beerproto.v1.BrewTurnMeasurements.pre_boil_gravity:type_name -> beerproto.v1.GravityType
+	24, // 25: beerproto.v1.BrewTurnMeasurements.post_boil_gravity:type_name -> beerproto.v1.GravityType
+	24, // 26: beerproto.v1.BrewTurnMeasurements.original_gravity:type_name -> beerproto.v1.GravityType
+	25, // 27: beerproto.v1.BrewTurnMeasurements.conversion_efficiency:type_name -> beerproto.v1.PercentType
+	25, // 28: beerproto.v1.BrewTurnMeasurements.lauter_efficiency:type_name -> beerproto.v1.PercentType
+	25, // 29: beerproto.v1.BrewTurnMeasurements.mash_efficiency:type_name -> beerproto.v1.PercentType
+	25, // 30: beerproto.v1.BrewTurnMeasurements.brewhouse_efficiency:type_name -> beerproto.v1.PercentType
+	26, // 31: beerproto.v1.BrewTurnMeasurements.mash_ph:type_name -> beerproto.v1.AcidityType
+	27, // 32: beerproto.v1.BrewTurnMeasurements.boil_time:type_name -> beerproto.v1.TimeType
+	20, // 33: beerproto.v1.VesselTransfer.at:type_name -> google.protobuf.Timestamp
+	23, // 34: beerproto.v1.VesselTransfer.volume:type_name -> beerproto.v1.VolumeType
+	23, // 35: beerproto.v1.VesselTransfer.loss:type_name -> beerproto.v1.VolumeType
+	28, // 36: beerproto.v1.MashAcidAddition.acid:type_name -> beerproto.v1.AcidType
+	26, // 37: beerproto.v1.MashAcidAddition.target_ph:type_name -> beerproto.v1.AcidityType
+	26, // 38: beerproto.v1.MashAcidAddition.from_ph:type_name -> beerproto.v1.AcidityType
+	4,  // 39: beerproto.v1.MashAcidAddition.basis:type_name -> beerproto.v1.MashAcidBasis
+	23, // 40: beerproto.v1.MashAcidAddition.volume:type_name -> beerproto.v1.VolumeType
+	20, // 41: beerproto.v1.MashAcidAddition.confirmed:type_name -> google.protobuf.Timestamp
+	12, // 42: beerproto.v1.Starter.steps:type_name -> beerproto.v1.StarterStep
+	29, // 43: beerproto.v1.Starter.pitch_rate:type_name -> beerproto.v1.PitchRateType
+	20, // 44: beerproto.v1.Starter.yeast_date:type_name -> google.protobuf.Timestamp
+	14, // 45: beerproto.v1.Starter.pitch:type_name -> beerproto.v1.CulturePitchRate
+	23, // 46: beerproto.v1.StarterStep.starter_size:type_name -> beerproto.v1.VolumeType
+	24, // 47: beerproto.v1.StarterStep.gravity:type_name -> beerproto.v1.GravityType
+	5,  // 48: beerproto.v1.StarterStep.model:type_name -> beerproto.v1.GrowthModel
+	30, // 49: beerproto.v1.StepRate.dme:type_name -> beerproto.v1.MassType
+	31, // 50: beerproto.v1.StepRate.ending_count:type_name -> beerproto.v1.CellCountType
+	29, // 51: beerproto.v1.StepRate.pitch_rate:type_name -> beerproto.v1.PitchRateType
+	31, // 52: beerproto.v1.CulturePitchRate.target_pitch_rate_cells:type_name -> beerproto.v1.CellCountType
+	31, // 53: beerproto.v1.CulturePitchRate.cells_available:type_name -> beerproto.v1.CellCountType
+	31, // 54: beerproto.v1.CulturePitchRate.difference:type_name -> beerproto.v1.CellCountType
+	29, // 55: beerproto.v1.CulturePitchRate.pitch_rate_as_is:type_name -> beerproto.v1.PitchRateType
+	25, // 56: beerproto.v1.CulturePitchRate.viability:type_name -> beerproto.v1.PercentType
+	20, // 57: beerproto.v1.Log.date:type_name -> google.protobuf.Timestamp
+	2,  // 58: beerproto.v1.Log.status:type_name -> beerproto.v1.BatchStatusType
+	24, // 59: beerproto.v1.Log.gravity:type_name -> beerproto.v1.GravityType
+	32, // 60: beerproto.v1.Log.temperature:type_name -> beerproto.v1.TemperatureType
+	16, // 61: beerproto.v1.Log.taste:type_name -> beerproto.v1.Taste
+	20, // 62: beerproto.v1.FermentationProfile.fermentation_start:type_name -> google.protobuf.Timestamp
+	20, // 63: beerproto.v1.FermentationProfile.bottling_date:type_name -> google.protobuf.Timestamp
+	23, // 64: beerproto.v1.Measurements.batch_volume:type_name -> beerproto.v1.VolumeType
+	23, // 65: beerproto.v1.Measurements.fermenter_volume:type_name -> beerproto.v1.VolumeType
+	23, // 66: beerproto.v1.Measurements.fermenter_topup:type_name -> beerproto.v1.VolumeType
+	23, // 67: beerproto.v1.Measurements.bottling_volume:type_name -> beerproto.v1.VolumeType
+	23, // 68: beerproto.v1.Measurements.packaging_volume:type_name -> beerproto.v1.VolumeType
+	24, // 69: beerproto.v1.Measurements.original_gravity:type_name -> beerproto.v1.GravityType
+	24, // 70: beerproto.v1.Measurements.final_gravity:type_name -> beerproto.v1.GravityType
+	25, // 71: beerproto.v1.Measurements.alcohol_by_volume:type_name -> beerproto.v1.PercentType
+	25, // 72: beerproto.v1.Measurements.attenuation:type_name -> beerproto.v1.PercentType
+	33, // 73: beerproto.v1.Measurements.color:type_name -> beerproto.v1.ColorType
+	34, // 74: beerproto.v1.Measurements.bitterness:type_name -> beerproto.v1.BitternessType
+	26, // 75: beerproto.v1.Measurements.beer_ph:type_name -> beerproto.v1.AcidityType
+	32, // 76: beerproto.v1.Measurements.carbonation_temperature:type_name -> beerproto.v1.TemperatureType
+	35, // 77: beerproto.v1.Measurements.titratable_acidity:type_name -> beerproto.v1.TitratableAcidityType
+	23, // 78: beerproto.v1.Estimates.pre_boil_volume:type_name -> beerproto.v1.VolumeType
+	24, // 79: beerproto.v1.Estimates.pre_boil_gravity:type_name -> beerproto.v1.GravityType
+	34, // 80: beerproto.v1.Estimates.bitterness:type_name -> beerproto.v1.BitternessType
+	26, // 81: beerproto.v1.Estimates.mash_ph:type_name -> beerproto.v1.AcidityType
+	36, // 82: beerproto.v1.Estimates.mash_ph_model:type_name -> beerproto.v1.MashPhModel
+	83, // [83:83] is the sub-list for method output_type
+	83, // [83:83] is the sub-list for method input_type
+	83, // [83:83] is the sub-list for extension type_name
+	83, // [83:83] is the sub-list for extension extendee
+	0,  // [0:83] is the sub-list for field type_name
 }
 
 func init() { file_beerproto_v1_batch_proto_init() }
@@ -1864,8 +2236,8 @@ func file_beerproto_v1_batch_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_beerproto_v1_batch_proto_rawDesc), len(file_beerproto_v1_batch_proto_rawDesc)),
-			NumEnums:      5,
-			NumMessages:   11,
+			NumEnums:      6,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
