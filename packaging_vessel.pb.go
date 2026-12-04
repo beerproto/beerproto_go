@@ -48,6 +48,8 @@ const (
 	PackagingVesselUnit_PACKAGING_VESSEL_UNIT_OTHER PackagingVesselUnit = 6
 	// can
 	PackagingVesselUnit_PACKAGING_VESSEL_UNIT_CAN PackagingVesselUnit = 7
+	// barrel: a wooden cask beer is aged in, tracked one by one as a keg is
+	PackagingVesselUnit_PACKAGING_VESSEL_UNIT_BARREL PackagingVesselUnit = 8
 )
 
 // Enum value maps for PackagingVesselUnit.
@@ -61,6 +63,7 @@ var (
 		5: "PACKAGING_VESSEL_UNIT_FIRKIN",
 		6: "PACKAGING_VESSEL_UNIT_OTHER",
 		7: "PACKAGING_VESSEL_UNIT_CAN",
+		8: "PACKAGING_VESSEL_UNIT_BARREL",
 	}
 	PackagingVesselUnit_value = map[string]int32{
 		"PACKAGING_VESSEL_UNIT_UNSPECIFIED": 0,
@@ -71,6 +74,7 @@ var (
 		"PACKAGING_VESSEL_UNIT_FIRKIN":      5,
 		"PACKAGING_VESSEL_UNIT_OTHER":       6,
 		"PACKAGING_VESSEL_UNIT_CAN":         7,
+		"PACKAGING_VESSEL_UNIT_BARREL":      8,
 	}
 )
 
@@ -427,7 +431,7 @@ const file_beerproto_v1_packaging_vessel_proto_rawDesc = "" +
 	"\x05notes\x18\f \x01(\tR\x05notes\x12H\n" +
 	"\x10carbonation_step\x18\r \x01(\x0e2\x1d.beerproto.v1.CarbonationStepR\x0fcarbonationStep\x12;\n" +
 	"\vbest_before\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"bestBefore*\x9f\x02\n" +
+	"bestBefore*\xc1\x02\n" +
 	"\x13PackagingVesselUnit\x12%\n" +
 	"!PACKAGING_VESSEL_UNIT_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19PACKAGING_VESSEL_UNIT_KEG\x10\x01\x12 \n" +
@@ -436,7 +440,8 @@ const file_beerproto_v1_packaging_vessel_proto_rawDesc = "" +
 	"\x1aPACKAGING_VESSEL_UNIT_TANK\x10\x04\x12 \n" +
 	"\x1cPACKAGING_VESSEL_UNIT_FIRKIN\x10\x05\x12\x1f\n" +
 	"\x1bPACKAGING_VESSEL_UNIT_OTHER\x10\x06\x12\x1d\n" +
-	"\x19PACKAGING_VESSEL_UNIT_CAN\x10\a*\xc3\x01\n" +
+	"\x19PACKAGING_VESSEL_UNIT_CAN\x10\a\x12 \n" +
+	"\x1cPACKAGING_VESSEL_UNIT_BARREL\x10\b*\xc3\x01\n" +
 	"\x0fCarbonationStep\x12 \n" +
 	"\x1cCARBONATION_STEP_UNSPECIFIED\x10\x00\x12&\n" +
 	"\"CARBONATION_STEP_FORCE_CARBONATION\x10\x01\x12\x1c\n" +
