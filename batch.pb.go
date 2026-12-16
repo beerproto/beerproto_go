@@ -1383,7 +1383,12 @@ type Log struct {
 	Gravity     *GravityType     `protobuf:"bytes,5,opt,name=gravity,proto3" json:"gravity,omitempty"`
 	Temperature *TemperatureType `protobuf:"bytes,6,opt,name=temperature,proto3" json:"temperature,omitempty"`
 	// Set on the entries where the brewer actually sat down with a glass.
-	Taste         *Taste `protobuf:"bytes,7,opt,name=taste,proto3" json:"taste,omitempty"`
+	Taste *Taste `protobuf:"bytes,7,opt,name=taste,proto3" json:"taste,omitempty"`
+	// Who wrote it: the account's id, and its name as it read then — shown
+	// beside the entry ("Ross · Fermenting") without looking anyone up. Empty
+	// on entries written before this was recorded.
+	AuthorUserId  string `protobuf:"bytes,8,opt,name=author_user_id,json=authorUserId,proto3" json:"author_user_id,omitempty"`
+	AuthorName    string `protobuf:"bytes,9,opt,name=author_name,json=authorName,proto3" json:"author_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1465,6 +1470,20 @@ func (x *Log) GetTaste() *Taste {
 		return x.Taste
 	}
 	return nil
+}
+
+func (x *Log) GetAuthorUserId() string {
+	if x != nil {
+		return x.AuthorUserId
+	}
+	return ""
+}
+
+func (x *Log) GetAuthorName() string {
+	if x != nil {
+		return x.AuthorName
+	}
+	return ""
 }
 
 // A tasting recorded against a log entry.
@@ -1998,7 +2017,7 @@ const file_beerproto_v1_batch_proto_rawDesc = "" +
 	"difference\x18\x03 \x01(\v2\x1b.beerproto.v1.CellCountTypeR\n" +
 	"difference\x12D\n" +
 	"\x10pitch_rate_as_is\x18\x04 \x01(\v2\x1b.beerproto.v1.PitchRateTypeR\rpitchRateAsIs\x127\n" +
-	"\tviability\x18\x05 \x01(\v2\x19.beerproto.v1.PercentTypeR\tviability\"\xb3\x02\n" +
+	"\tviability\x18\x05 \x01(\v2\x19.beerproto.v1.PercentTypeR\tviability\"\xfa\x02\n" +
 	"\x03Log\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12.\n" +
 	"\x04date\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x04date\x12\x14\n" +
@@ -2006,7 +2025,10 @@ const file_beerproto_v1_batch_proto_rawDesc = "" +
 	"\x06status\x18\x04 \x01(\x0e2\x1d.beerproto.v1.BatchStatusTypeR\x06status\x123\n" +
 	"\agravity\x18\x05 \x01(\v2\x19.beerproto.v1.GravityTypeR\agravity\x12?\n" +
 	"\vtemperature\x18\x06 \x01(\v2\x1d.beerproto.v1.TemperatureTypeR\vtemperature\x12)\n" +
-	"\x05taste\x18\a \x01(\v2\x13.beerproto.v1.TasteR\x05taste\"\x9d\x01\n" +
+	"\x05taste\x18\a \x01(\v2\x13.beerproto.v1.TasteR\x05taste\x12$\n" +
+	"\x0eauthor_user_id\x18\b \x01(\tR\fauthorUserId\x12\x1f\n" +
+	"\vauthor_name\x18\t \x01(\tR\n" +
+	"authorName\"\x9d\x01\n" +
 	"\x05Taste\x12\x16\n" +
 	"\x06rating\x18\x01 \x01(\x01R\x06rating\x12\x14\n" +
 	"\x05notes\x18\x02 \x01(\tR\x05notes\x12\x1e\n" +
