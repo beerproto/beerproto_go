@@ -599,9 +599,15 @@ type BrewTurn struct {
 	// index alone then lands on another step. A reader finds the step by this
 	// key when it can, and falls back on brew_step when it is empty (a turn
 	// saved before it was recorded) or names no step it lays out.
-	BrewStepKey   string `protobuf:"bytes,9,opt,name=brew_step_key,json=brewStepKey,proto3" json:"brew_step_key,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	BrewStepKey string `protobuf:"bytes,9,opt,name=brew_step_key,json=brewStepKey,proto3" json:"brew_step_key,omitempty"`
+	// What the brewer has ticked off on this turn's brew day, and when: each
+	// entry an addition's id (a hop, a miscellaneous item, the grist, the yeast)
+	// and the moment it was ticked as gone in. Only a tick puts an entry here —
+	// its time coming on the step clock does not, so an addition reads due, then
+	// overdue, until it is ticked. Removing the entry unticks it.
+	AdditionsTickedAt map[string]*timestamppb.Timestamp `protobuf:"bytes,10,rep,name=additions_ticked_at,json=additionsTickedAt,proto3" json:"additions_ticked_at,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *BrewTurn) Reset() {
@@ -695,6 +701,13 @@ func (x *BrewTurn) GetBrewStepKey() string {
 		return x.BrewStepKey
 	}
 	return ""
+}
+
+func (x *BrewTurn) GetAdditionsTickedAt() map[string]*timestamppb.Timestamp {
+	if x != nil {
+		return x.AdditionsTickedAt
+	}
+	return nil
 }
 
 // What is measured on one turn's brew day. The batch's own Measurements hold
@@ -1959,7 +1972,7 @@ const file_beerproto_v1_batch_proto_rawDesc = "" +
 	"\vvessel_uses\x18\x13 \x03(\v2\x17.beerproto.v1.VesselUseR\n" +
 	"vesselUses\x12,\n" +
 	"\x05turns\x18\x14 \x03(\v2\x16.beerproto.v1.BrewTurnR\x05turns\x12:\n" +
-	"\ttransfers\x18\x15 \x03(\v2\x1c.beerproto.v1.VesselTransferR\ttransfers\"\xd3\x03\n" +
+	"\ttransfers\x18\x15 \x03(\v2\x1c.beerproto.v1.VesselTransferR\ttransfers\"\x94\x05\n" +
 	"\bBrewTurn\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x127\n" +
 	"\tbrew_date\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\bbrewDate\x128\n" +
@@ -1970,7 +1983,12 @@ const file_beerproto_v1_batch_proto_rawDesc = "" +
 	"\x06status\x18\x06 \x01(\x0e2\x1c.beerproto.v1.BrewTurnStatusR\x06status\x12N\n" +
 	"\x13mash_acid_additions\x18\a \x03(\v2\x1e.beerproto.v1.MashAcidAdditionR\x11mashAcidAdditions\x125\n" +
 	"\testimates\x18\b \x01(\v2\x17.beerproto.v1.EstimatesR\testimates\x12\"\n" +
-	"\rbrew_step_key\x18\t \x01(\tR\vbrewStepKey\"\x9c\b\n" +
+	"\rbrew_step_key\x18\t \x01(\tR\vbrewStepKey\x12]\n" +
+	"\x13additions_ticked_at\x18\n" +
+	" \x03(\v2-.beerproto.v1.BrewTurn.AdditionsTickedAtEntryR\x11additionsTickedAt\x1a`\n" +
+	"\x16AdditionsTickedAtEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x120\n" +
+	"\x05value\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x05value:\x028\x01\"\x9c\b\n" +
 	"\x14BrewTurnMeasurements\x129\n" +
 	"\vboil_volume\x18\x01 \x01(\v2\x18.beerproto.v1.VolumeTypeR\n" +
 	"boilVolume\x12@\n" +
@@ -2131,7 +2149,7 @@ func file_beerproto_v1_batch_proto_rawDescGZIP() []byte {
 }
 
 var file_beerproto_v1_batch_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_beerproto_v1_batch_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_beerproto_v1_batch_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_beerproto_v1_batch_proto_goTypes = []any{
 	(BrewTurnStatus)(0),              // 0: beerproto.v1.BrewTurnStatus
 	(WineStyleType)(0),               // 1: beerproto.v1.WineStyleType
@@ -2153,113 +2171,116 @@ var file_beerproto_v1_batch_proto_goTypes = []any{
 	(*FermentationProfile)(nil),      // 17: beerproto.v1.FermentationProfile
 	(*Measurements)(nil),             // 18: beerproto.v1.Measurements
 	(*Estimates)(nil),                // 19: beerproto.v1.Estimates
-	(*timestamppb.Timestamp)(nil),    // 20: google.protobuf.Timestamp
-	(*EquipmentType)(nil),            // 21: beerproto.v1.EquipmentType
-	(*VesselUse)(nil),                // 22: beerproto.v1.VesselUse
-	(*VolumeType)(nil),               // 23: beerproto.v1.VolumeType
-	(*GravityType)(nil),              // 24: beerproto.v1.GravityType
-	(*PercentType)(nil),              // 25: beerproto.v1.PercentType
-	(*AcidityType)(nil),              // 26: beerproto.v1.AcidityType
-	(*TimeType)(nil),                 // 27: beerproto.v1.TimeType
-	(AcidType)(0),                    // 28: beerproto.v1.AcidType
-	(*PitchRateType)(nil),            // 29: beerproto.v1.PitchRateType
-	(*MassType)(nil),                 // 30: beerproto.v1.MassType
-	(*CellCountType)(nil),            // 31: beerproto.v1.CellCountType
-	(*TemperatureType)(nil),          // 32: beerproto.v1.TemperatureType
-	(*ColorType)(nil),                // 33: beerproto.v1.ColorType
-	(*BitternessType)(nil),           // 34: beerproto.v1.BitternessType
-	(*TitratableAcidityType)(nil),    // 35: beerproto.v1.TitratableAcidityType
-	(MashPhModel)(0),                 // 36: beerproto.v1.MashPhModel
+	nil,                              // 20: beerproto.v1.BrewTurn.AdditionsTickedAtEntry
+	(*timestamppb.Timestamp)(nil),    // 21: google.protobuf.Timestamp
+	(*EquipmentType)(nil),            // 22: beerproto.v1.EquipmentType
+	(*VesselUse)(nil),                // 23: beerproto.v1.VesselUse
+	(*VolumeType)(nil),               // 24: beerproto.v1.VolumeType
+	(*GravityType)(nil),              // 25: beerproto.v1.GravityType
+	(*PercentType)(nil),              // 26: beerproto.v1.PercentType
+	(*AcidityType)(nil),              // 27: beerproto.v1.AcidityType
+	(*TimeType)(nil),                 // 28: beerproto.v1.TimeType
+	(AcidType)(0),                    // 29: beerproto.v1.AcidType
+	(*PitchRateType)(nil),            // 30: beerproto.v1.PitchRateType
+	(*MassType)(nil),                 // 31: beerproto.v1.MassType
+	(*CellCountType)(nil),            // 32: beerproto.v1.CellCountType
+	(*TemperatureType)(nil),          // 33: beerproto.v1.TemperatureType
+	(*ColorType)(nil),                // 34: beerproto.v1.ColorType
+	(*BitternessType)(nil),           // 35: beerproto.v1.BitternessType
+	(*TitratableAcidityType)(nil),    // 36: beerproto.v1.TitratableAcidityType
+	(MashPhModel)(0),                 // 37: beerproto.v1.MashPhModel
 }
 var file_beerproto_v1_batch_proto_depIdxs = []int32{
-	20, // 0: beerproto.v1.Batch.date:type_name -> google.protobuf.Timestamp
+	21, // 0: beerproto.v1.Batch.date:type_name -> google.protobuf.Timestamp
 	2,  // 1: beerproto.v1.Batch.status:type_name -> beerproto.v1.BatchStatusType
-	21, // 2: beerproto.v1.Batch.equipment:type_name -> beerproto.v1.EquipmentType
+	22, // 2: beerproto.v1.Batch.equipment:type_name -> beerproto.v1.EquipmentType
 	11, // 3: beerproto.v1.Batch.starters:type_name -> beerproto.v1.Starter
 	3,  // 4: beerproto.v1.Batch.water_adjustment_strategy:type_name -> beerproto.v1.WaterAdjustmentStrategyType
 	17, // 5: beerproto.v1.Batch.fermentation_profile:type_name -> beerproto.v1.FermentationProfile
 	18, // 6: beerproto.v1.Batch.measurements:type_name -> beerproto.v1.Measurements
 	15, // 7: beerproto.v1.Batch.logs:type_name -> beerproto.v1.Log
 	1,  // 8: beerproto.v1.Batch.wine_style:type_name -> beerproto.v1.WineStyleType
-	22, // 9: beerproto.v1.Batch.vessel_uses:type_name -> beerproto.v1.VesselUse
+	23, // 9: beerproto.v1.Batch.vessel_uses:type_name -> beerproto.v1.VesselUse
 	7,  // 10: beerproto.v1.Batch.turns:type_name -> beerproto.v1.BrewTurn
 	9,  // 11: beerproto.v1.Batch.transfers:type_name -> beerproto.v1.VesselTransfer
-	20, // 12: beerproto.v1.BrewTurn.brew_date:type_name -> google.protobuf.Timestamp
-	22, // 13: beerproto.v1.BrewTurn.vessel_uses:type_name -> beerproto.v1.VesselUse
+	21, // 12: beerproto.v1.BrewTurn.brew_date:type_name -> google.protobuf.Timestamp
+	23, // 13: beerproto.v1.BrewTurn.vessel_uses:type_name -> beerproto.v1.VesselUse
 	8,  // 14: beerproto.v1.BrewTurn.measurements:type_name -> beerproto.v1.BrewTurnMeasurements
 	0,  // 15: beerproto.v1.BrewTurn.status:type_name -> beerproto.v1.BrewTurnStatus
 	10, // 16: beerproto.v1.BrewTurn.mash_acid_additions:type_name -> beerproto.v1.MashAcidAddition
 	19, // 17: beerproto.v1.BrewTurn.estimates:type_name -> beerproto.v1.Estimates
-	23, // 18: beerproto.v1.BrewTurnMeasurements.boil_volume:type_name -> beerproto.v1.VolumeType
-	23, // 19: beerproto.v1.BrewTurnMeasurements.pre_boil_volume:type_name -> beerproto.v1.VolumeType
-	23, // 20: beerproto.v1.BrewTurnMeasurements.post_boil_kettle_volume:type_name -> beerproto.v1.VolumeType
-	23, // 21: beerproto.v1.BrewTurnMeasurements.boil_off_per_hour:type_name -> beerproto.v1.VolumeType
-	23, // 22: beerproto.v1.BrewTurnMeasurements.fermenter_volume:type_name -> beerproto.v1.VolumeType
-	24, // 23: beerproto.v1.BrewTurnMeasurements.first_wort_gravity:type_name -> beerproto.v1.GravityType
-	24, // 24: beerproto.v1.BrewTurnMeasurements.pre_boil_gravity:type_name -> beerproto.v1.GravityType
-	24, // 25: beerproto.v1.BrewTurnMeasurements.post_boil_gravity:type_name -> beerproto.v1.GravityType
-	24, // 26: beerproto.v1.BrewTurnMeasurements.original_gravity:type_name -> beerproto.v1.GravityType
-	25, // 27: beerproto.v1.BrewTurnMeasurements.conversion_efficiency:type_name -> beerproto.v1.PercentType
-	25, // 28: beerproto.v1.BrewTurnMeasurements.lauter_efficiency:type_name -> beerproto.v1.PercentType
-	25, // 29: beerproto.v1.BrewTurnMeasurements.mash_efficiency:type_name -> beerproto.v1.PercentType
-	25, // 30: beerproto.v1.BrewTurnMeasurements.brewhouse_efficiency:type_name -> beerproto.v1.PercentType
-	26, // 31: beerproto.v1.BrewTurnMeasurements.mash_ph:type_name -> beerproto.v1.AcidityType
-	27, // 32: beerproto.v1.BrewTurnMeasurements.boil_time:type_name -> beerproto.v1.TimeType
-	20, // 33: beerproto.v1.VesselTransfer.at:type_name -> google.protobuf.Timestamp
-	23, // 34: beerproto.v1.VesselTransfer.volume:type_name -> beerproto.v1.VolumeType
-	23, // 35: beerproto.v1.VesselTransfer.loss:type_name -> beerproto.v1.VolumeType
-	28, // 36: beerproto.v1.MashAcidAddition.acid:type_name -> beerproto.v1.AcidType
-	26, // 37: beerproto.v1.MashAcidAddition.target_ph:type_name -> beerproto.v1.AcidityType
-	26, // 38: beerproto.v1.MashAcidAddition.from_ph:type_name -> beerproto.v1.AcidityType
-	4,  // 39: beerproto.v1.MashAcidAddition.basis:type_name -> beerproto.v1.MashAcidBasis
-	23, // 40: beerproto.v1.MashAcidAddition.volume:type_name -> beerproto.v1.VolumeType
-	20, // 41: beerproto.v1.MashAcidAddition.confirmed:type_name -> google.protobuf.Timestamp
-	12, // 42: beerproto.v1.Starter.steps:type_name -> beerproto.v1.StarterStep
-	29, // 43: beerproto.v1.Starter.pitch_rate:type_name -> beerproto.v1.PitchRateType
-	20, // 44: beerproto.v1.Starter.yeast_date:type_name -> google.protobuf.Timestamp
-	14, // 45: beerproto.v1.Starter.pitch:type_name -> beerproto.v1.CulturePitchRate
-	23, // 46: beerproto.v1.StarterStep.starter_size:type_name -> beerproto.v1.VolumeType
-	24, // 47: beerproto.v1.StarterStep.gravity:type_name -> beerproto.v1.GravityType
-	5,  // 48: beerproto.v1.StarterStep.model:type_name -> beerproto.v1.GrowthModel
-	30, // 49: beerproto.v1.StepRate.dme:type_name -> beerproto.v1.MassType
-	31, // 50: beerproto.v1.StepRate.ending_count:type_name -> beerproto.v1.CellCountType
-	29, // 51: beerproto.v1.StepRate.pitch_rate:type_name -> beerproto.v1.PitchRateType
-	31, // 52: beerproto.v1.CulturePitchRate.target_pitch_rate_cells:type_name -> beerproto.v1.CellCountType
-	31, // 53: beerproto.v1.CulturePitchRate.cells_available:type_name -> beerproto.v1.CellCountType
-	31, // 54: beerproto.v1.CulturePitchRate.difference:type_name -> beerproto.v1.CellCountType
-	29, // 55: beerproto.v1.CulturePitchRate.pitch_rate_as_is:type_name -> beerproto.v1.PitchRateType
-	25, // 56: beerproto.v1.CulturePitchRate.viability:type_name -> beerproto.v1.PercentType
-	20, // 57: beerproto.v1.Log.date:type_name -> google.protobuf.Timestamp
-	2,  // 58: beerproto.v1.Log.status:type_name -> beerproto.v1.BatchStatusType
-	24, // 59: beerproto.v1.Log.gravity:type_name -> beerproto.v1.GravityType
-	32, // 60: beerproto.v1.Log.temperature:type_name -> beerproto.v1.TemperatureType
-	16, // 61: beerproto.v1.Log.taste:type_name -> beerproto.v1.Taste
-	20, // 62: beerproto.v1.FermentationProfile.fermentation_start:type_name -> google.protobuf.Timestamp
-	20, // 63: beerproto.v1.FermentationProfile.bottling_date:type_name -> google.protobuf.Timestamp
-	23, // 64: beerproto.v1.Measurements.batch_volume:type_name -> beerproto.v1.VolumeType
-	23, // 65: beerproto.v1.Measurements.fermenter_volume:type_name -> beerproto.v1.VolumeType
-	23, // 66: beerproto.v1.Measurements.fermenter_topup:type_name -> beerproto.v1.VolumeType
-	23, // 67: beerproto.v1.Measurements.bottling_volume:type_name -> beerproto.v1.VolumeType
-	23, // 68: beerproto.v1.Measurements.packaging_volume:type_name -> beerproto.v1.VolumeType
-	24, // 69: beerproto.v1.Measurements.original_gravity:type_name -> beerproto.v1.GravityType
-	24, // 70: beerproto.v1.Measurements.final_gravity:type_name -> beerproto.v1.GravityType
-	25, // 71: beerproto.v1.Measurements.alcohol_by_volume:type_name -> beerproto.v1.PercentType
-	25, // 72: beerproto.v1.Measurements.attenuation:type_name -> beerproto.v1.PercentType
-	33, // 73: beerproto.v1.Measurements.color:type_name -> beerproto.v1.ColorType
-	34, // 74: beerproto.v1.Measurements.bitterness:type_name -> beerproto.v1.BitternessType
-	26, // 75: beerproto.v1.Measurements.beer_ph:type_name -> beerproto.v1.AcidityType
-	32, // 76: beerproto.v1.Measurements.carbonation_temperature:type_name -> beerproto.v1.TemperatureType
-	35, // 77: beerproto.v1.Measurements.titratable_acidity:type_name -> beerproto.v1.TitratableAcidityType
-	23, // 78: beerproto.v1.Estimates.pre_boil_volume:type_name -> beerproto.v1.VolumeType
-	24, // 79: beerproto.v1.Estimates.pre_boil_gravity:type_name -> beerproto.v1.GravityType
-	34, // 80: beerproto.v1.Estimates.bitterness:type_name -> beerproto.v1.BitternessType
-	26, // 81: beerproto.v1.Estimates.mash_ph:type_name -> beerproto.v1.AcidityType
-	36, // 82: beerproto.v1.Estimates.mash_ph_model:type_name -> beerproto.v1.MashPhModel
-	83, // [83:83] is the sub-list for method output_type
-	83, // [83:83] is the sub-list for method input_type
-	83, // [83:83] is the sub-list for extension type_name
-	83, // [83:83] is the sub-list for extension extendee
-	0,  // [0:83] is the sub-list for field type_name
+	20, // 18: beerproto.v1.BrewTurn.additions_ticked_at:type_name -> beerproto.v1.BrewTurn.AdditionsTickedAtEntry
+	24, // 19: beerproto.v1.BrewTurnMeasurements.boil_volume:type_name -> beerproto.v1.VolumeType
+	24, // 20: beerproto.v1.BrewTurnMeasurements.pre_boil_volume:type_name -> beerproto.v1.VolumeType
+	24, // 21: beerproto.v1.BrewTurnMeasurements.post_boil_kettle_volume:type_name -> beerproto.v1.VolumeType
+	24, // 22: beerproto.v1.BrewTurnMeasurements.boil_off_per_hour:type_name -> beerproto.v1.VolumeType
+	24, // 23: beerproto.v1.BrewTurnMeasurements.fermenter_volume:type_name -> beerproto.v1.VolumeType
+	25, // 24: beerproto.v1.BrewTurnMeasurements.first_wort_gravity:type_name -> beerproto.v1.GravityType
+	25, // 25: beerproto.v1.BrewTurnMeasurements.pre_boil_gravity:type_name -> beerproto.v1.GravityType
+	25, // 26: beerproto.v1.BrewTurnMeasurements.post_boil_gravity:type_name -> beerproto.v1.GravityType
+	25, // 27: beerproto.v1.BrewTurnMeasurements.original_gravity:type_name -> beerproto.v1.GravityType
+	26, // 28: beerproto.v1.BrewTurnMeasurements.conversion_efficiency:type_name -> beerproto.v1.PercentType
+	26, // 29: beerproto.v1.BrewTurnMeasurements.lauter_efficiency:type_name -> beerproto.v1.PercentType
+	26, // 30: beerproto.v1.BrewTurnMeasurements.mash_efficiency:type_name -> beerproto.v1.PercentType
+	26, // 31: beerproto.v1.BrewTurnMeasurements.brewhouse_efficiency:type_name -> beerproto.v1.PercentType
+	27, // 32: beerproto.v1.BrewTurnMeasurements.mash_ph:type_name -> beerproto.v1.AcidityType
+	28, // 33: beerproto.v1.BrewTurnMeasurements.boil_time:type_name -> beerproto.v1.TimeType
+	21, // 34: beerproto.v1.VesselTransfer.at:type_name -> google.protobuf.Timestamp
+	24, // 35: beerproto.v1.VesselTransfer.volume:type_name -> beerproto.v1.VolumeType
+	24, // 36: beerproto.v1.VesselTransfer.loss:type_name -> beerproto.v1.VolumeType
+	29, // 37: beerproto.v1.MashAcidAddition.acid:type_name -> beerproto.v1.AcidType
+	27, // 38: beerproto.v1.MashAcidAddition.target_ph:type_name -> beerproto.v1.AcidityType
+	27, // 39: beerproto.v1.MashAcidAddition.from_ph:type_name -> beerproto.v1.AcidityType
+	4,  // 40: beerproto.v1.MashAcidAddition.basis:type_name -> beerproto.v1.MashAcidBasis
+	24, // 41: beerproto.v1.MashAcidAddition.volume:type_name -> beerproto.v1.VolumeType
+	21, // 42: beerproto.v1.MashAcidAddition.confirmed:type_name -> google.protobuf.Timestamp
+	12, // 43: beerproto.v1.Starter.steps:type_name -> beerproto.v1.StarterStep
+	30, // 44: beerproto.v1.Starter.pitch_rate:type_name -> beerproto.v1.PitchRateType
+	21, // 45: beerproto.v1.Starter.yeast_date:type_name -> google.protobuf.Timestamp
+	14, // 46: beerproto.v1.Starter.pitch:type_name -> beerproto.v1.CulturePitchRate
+	24, // 47: beerproto.v1.StarterStep.starter_size:type_name -> beerproto.v1.VolumeType
+	25, // 48: beerproto.v1.StarterStep.gravity:type_name -> beerproto.v1.GravityType
+	5,  // 49: beerproto.v1.StarterStep.model:type_name -> beerproto.v1.GrowthModel
+	31, // 50: beerproto.v1.StepRate.dme:type_name -> beerproto.v1.MassType
+	32, // 51: beerproto.v1.StepRate.ending_count:type_name -> beerproto.v1.CellCountType
+	30, // 52: beerproto.v1.StepRate.pitch_rate:type_name -> beerproto.v1.PitchRateType
+	32, // 53: beerproto.v1.CulturePitchRate.target_pitch_rate_cells:type_name -> beerproto.v1.CellCountType
+	32, // 54: beerproto.v1.CulturePitchRate.cells_available:type_name -> beerproto.v1.CellCountType
+	32, // 55: beerproto.v1.CulturePitchRate.difference:type_name -> beerproto.v1.CellCountType
+	30, // 56: beerproto.v1.CulturePitchRate.pitch_rate_as_is:type_name -> beerproto.v1.PitchRateType
+	26, // 57: beerproto.v1.CulturePitchRate.viability:type_name -> beerproto.v1.PercentType
+	21, // 58: beerproto.v1.Log.date:type_name -> google.protobuf.Timestamp
+	2,  // 59: beerproto.v1.Log.status:type_name -> beerproto.v1.BatchStatusType
+	25, // 60: beerproto.v1.Log.gravity:type_name -> beerproto.v1.GravityType
+	33, // 61: beerproto.v1.Log.temperature:type_name -> beerproto.v1.TemperatureType
+	16, // 62: beerproto.v1.Log.taste:type_name -> beerproto.v1.Taste
+	21, // 63: beerproto.v1.FermentationProfile.fermentation_start:type_name -> google.protobuf.Timestamp
+	21, // 64: beerproto.v1.FermentationProfile.bottling_date:type_name -> google.protobuf.Timestamp
+	24, // 65: beerproto.v1.Measurements.batch_volume:type_name -> beerproto.v1.VolumeType
+	24, // 66: beerproto.v1.Measurements.fermenter_volume:type_name -> beerproto.v1.VolumeType
+	24, // 67: beerproto.v1.Measurements.fermenter_topup:type_name -> beerproto.v1.VolumeType
+	24, // 68: beerproto.v1.Measurements.bottling_volume:type_name -> beerproto.v1.VolumeType
+	24, // 69: beerproto.v1.Measurements.packaging_volume:type_name -> beerproto.v1.VolumeType
+	25, // 70: beerproto.v1.Measurements.original_gravity:type_name -> beerproto.v1.GravityType
+	25, // 71: beerproto.v1.Measurements.final_gravity:type_name -> beerproto.v1.GravityType
+	26, // 72: beerproto.v1.Measurements.alcohol_by_volume:type_name -> beerproto.v1.PercentType
+	26, // 73: beerproto.v1.Measurements.attenuation:type_name -> beerproto.v1.PercentType
+	34, // 74: beerproto.v1.Measurements.color:type_name -> beerproto.v1.ColorType
+	35, // 75: beerproto.v1.Measurements.bitterness:type_name -> beerproto.v1.BitternessType
+	27, // 76: beerproto.v1.Measurements.beer_ph:type_name -> beerproto.v1.AcidityType
+	33, // 77: beerproto.v1.Measurements.carbonation_temperature:type_name -> beerproto.v1.TemperatureType
+	36, // 78: beerproto.v1.Measurements.titratable_acidity:type_name -> beerproto.v1.TitratableAcidityType
+	24, // 79: beerproto.v1.Estimates.pre_boil_volume:type_name -> beerproto.v1.VolumeType
+	25, // 80: beerproto.v1.Estimates.pre_boil_gravity:type_name -> beerproto.v1.GravityType
+	35, // 81: beerproto.v1.Estimates.bitterness:type_name -> beerproto.v1.BitternessType
+	27, // 82: beerproto.v1.Estimates.mash_ph:type_name -> beerproto.v1.AcidityType
+	37, // 83: beerproto.v1.Estimates.mash_ph_model:type_name -> beerproto.v1.MashPhModel
+	21, // 84: beerproto.v1.BrewTurn.AdditionsTickedAtEntry.value:type_name -> google.protobuf.Timestamp
+	85, // [85:85] is the sub-list for method output_type
+	85, // [85:85] is the sub-list for method input_type
+	85, // [85:85] is the sub-list for extension type_name
+	85, // [85:85] is the sub-list for extension extendee
+	0,  // [0:85] is the sub-list for field type_name
 }
 
 func init() { file_beerproto_v1_batch_proto_init() }
@@ -2276,7 +2297,7 @@ func file_beerproto_v1_batch_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_beerproto_v1_batch_proto_rawDesc), len(file_beerproto_v1_batch_proto_rawDesc)),
 			NumEnums:      6,
-			NumMessages:   14,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
