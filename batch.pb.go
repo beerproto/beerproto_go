@@ -590,7 +590,16 @@ type BrewTurn struct {
 	// What the recipe predicted for this turn, frozen when it is brewed. Per
 	// turn because the figures depend on the vessels it is brewed in, and a
 	// second turn may use another kettle. See Estimates.
-	Estimates     *Estimates `protobuf:"bytes,8,opt,name=estimates,proto3" json:"estimates,omitempty"`
+	Estimates *Estimates `protobuf:"bytes,8,opt,name=estimates,proto3" json:"estimates,omitempty"`
+	// Which step brew_step points at, as a key that names the step itself
+	// rather than its place in the list (the stage, the step's kind and what
+	// it is for, e.g. "boil/addition/<hop id>/2700"). The steps are worked out
+	// from the recipe on every device, so the list can change under a turn —
+	// an app that lays out more steps, a recipe edited mid-brew — and the
+	// index alone then lands on another step. A reader finds the step by this
+	// key when it can, and falls back on brew_step when it is empty (a turn
+	// saved before it was recorded) or names no step it lays out.
+	BrewStepKey   string `protobuf:"bytes,9,opt,name=brew_step_key,json=brewStepKey,proto3" json:"brew_step_key,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -679,6 +688,13 @@ func (x *BrewTurn) GetEstimates() *Estimates {
 		return x.Estimates
 	}
 	return nil
+}
+
+func (x *BrewTurn) GetBrewStepKey() string {
+	if x != nil {
+		return x.BrewStepKey
+	}
+	return ""
 }
 
 // What is measured on one turn's brew day. The batch's own Measurements hold
@@ -1943,7 +1959,7 @@ const file_beerproto_v1_batch_proto_rawDesc = "" +
 	"\vvessel_uses\x18\x13 \x03(\v2\x17.beerproto.v1.VesselUseR\n" +
 	"vesselUses\x12,\n" +
 	"\x05turns\x18\x14 \x03(\v2\x16.beerproto.v1.BrewTurnR\x05turns\x12:\n" +
-	"\ttransfers\x18\x15 \x03(\v2\x1c.beerproto.v1.VesselTransferR\ttransfers\"\xaf\x03\n" +
+	"\ttransfers\x18\x15 \x03(\v2\x1c.beerproto.v1.VesselTransferR\ttransfers\"\xd3\x03\n" +
 	"\bBrewTurn\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x127\n" +
 	"\tbrew_date\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\bbrewDate\x128\n" +
@@ -1953,7 +1969,8 @@ const file_beerproto_v1_batch_proto_rawDesc = "" +
 	"\fmeasurements\x18\x05 \x01(\v2\".beerproto.v1.BrewTurnMeasurementsR\fmeasurements\x124\n" +
 	"\x06status\x18\x06 \x01(\x0e2\x1c.beerproto.v1.BrewTurnStatusR\x06status\x12N\n" +
 	"\x13mash_acid_additions\x18\a \x03(\v2\x1e.beerproto.v1.MashAcidAdditionR\x11mashAcidAdditions\x125\n" +
-	"\testimates\x18\b \x01(\v2\x17.beerproto.v1.EstimatesR\testimates\"\x9c\b\n" +
+	"\testimates\x18\b \x01(\v2\x17.beerproto.v1.EstimatesR\testimates\x12\"\n" +
+	"\rbrew_step_key\x18\t \x01(\tR\vbrewStepKey\"\x9c\b\n" +
 	"\x14BrewTurnMeasurements\x129\n" +
 	"\vboil_volume\x18\x01 \x01(\v2\x18.beerproto.v1.VolumeTypeR\n" +
 	"boilVolume\x12@\n" +
