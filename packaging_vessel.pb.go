@@ -172,6 +172,10 @@ type PackagingVesselBase struct {
 	VesselQuantity int32                   `protobuf:"varint,4,opt,name=vessel_quantity,json=vesselQuantity,proto3" json:"vessel_quantity,omitempty"`
 	Description    string                  `protobuf:"bytes,5,opt,name=description,proto3" json:"description,omitempty"`
 	Graphics       []*PackagingGraphicType `protobuf:"bytes,6,rep,name=graphics,proto3" json:"graphics,omitempty"`
+	// The most CO₂ the package is rated to hold, in volumes. Empty for an
+	// ordinary bottle, which the app takes as 3.0 vols. A heavy Belgian
+	// bottle holds more, a can or a growler differs.
+	MaxCarbonation *CarbonationType `protobuf:"bytes,7,opt,name=max_carbonation,json=maxCarbonation,proto3" json:"max_carbonation,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -244,6 +248,13 @@ func (x *PackagingVesselBase) GetDescription() string {
 func (x *PackagingVesselBase) GetGraphics() []*PackagingGraphicType {
 	if x != nil {
 		return x.Graphics
+	}
+	return nil
+}
+
+func (x *PackagingVesselBase) GetMaxCarbonation() *CarbonationType {
+	if x != nil {
+		return x.MaxCarbonation
 	}
 	return nil
 }
@@ -405,7 +416,7 @@ var File_beerproto_v1_packaging_vessel_proto protoreflect.FileDescriptor
 
 const file_beerproto_v1_packaging_vessel_proto_rawDesc = "" +
 	"\n" +
-	"#beerproto/v1/packaging_vessel.proto\x12\fbeerproto.v1\x1a$beerproto/v1/measureable_units.proto\x1a$beerproto/v1/packaging_graphic.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb6\x02\n" +
+	"#beerproto/v1/packaging_vessel.proto\x12\fbeerproto.v1\x1a$beerproto/v1/measureable_units.proto\x1a$beerproto/v1/packaging_graphic.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xfe\x02\n" +
 	"\x13PackagingVesselBase\x12\x1e\n" +
 	"\x04name\x18\x01 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x10\x03R\x04name\x125\n" +
@@ -413,7 +424,8 @@ const file_beerproto_v1_packaging_vessel_proto_rawDesc = "" +
 	"\rvessel_volume\x18\x03 \x01(\v2\x18.beerproto.v1.VolumeTypeR\fvesselVolume\x12'\n" +
 	"\x0fvessel_quantity\x18\x04 \x01(\x05R\x0evesselQuantity\x12 \n" +
 	"\vdescription\x18\x05 \x01(\tR\vdescription\x12>\n" +
-	"\bgraphics\x18\x06 \x03(\v2\".beerproto.v1.PackagingGraphicTypeR\bgraphics\"\xa4\x06\n" +
+	"\bgraphics\x18\x06 \x03(\v2\".beerproto.v1.PackagingGraphicTypeR\bgraphics\x12F\n" +
+	"\x0fmax_carbonation\x18\a \x01(\v2\x1d.beerproto.v1.CarbonationTypeR\x0emaxCarbonation\"\xa4\x06\n" +
 	"\x13PackagingVesselType\x125\n" +
 	"\x04base\x18\x01 \x01(\v2!.beerproto.v1.PackagingVesselBaseR\x04base\x12\x1b\n" +
 	"\x02id\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x02id\x12!\n" +
@@ -471,33 +483,34 @@ var file_beerproto_v1_packaging_vessel_proto_goTypes = []any{
 	(*PackagingVesselType)(nil),   // 3: beerproto.v1.PackagingVesselType
 	(*VolumeType)(nil),            // 4: beerproto.v1.VolumeType
 	(*PackagingGraphicType)(nil),  // 5: beerproto.v1.PackagingGraphicType
-	(*TimeType)(nil),              // 6: beerproto.v1.TimeType
-	(*GravityType)(nil),           // 7: beerproto.v1.GravityType
-	(*AcidityType)(nil),           // 8: beerproto.v1.AcidityType
-	(*TemperatureType)(nil),       // 9: beerproto.v1.TemperatureType
-	(*CarbonationType)(nil),       // 10: beerproto.v1.CarbonationType
+	(*CarbonationType)(nil),       // 6: beerproto.v1.CarbonationType
+	(*TimeType)(nil),              // 7: beerproto.v1.TimeType
+	(*GravityType)(nil),           // 8: beerproto.v1.GravityType
+	(*AcidityType)(nil),           // 9: beerproto.v1.AcidityType
+	(*TemperatureType)(nil),       // 10: beerproto.v1.TemperatureType
 	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
 }
 var file_beerproto_v1_packaging_vessel_proto_depIdxs = []int32{
 	0,  // 0: beerproto.v1.PackagingVesselBase.type:type_name -> beerproto.v1.PackagingVesselUnit
 	4,  // 1: beerproto.v1.PackagingVesselBase.vessel_volume:type_name -> beerproto.v1.VolumeType
 	5,  // 2: beerproto.v1.PackagingVesselBase.graphics:type_name -> beerproto.v1.PackagingGraphicType
-	2,  // 3: beerproto.v1.PackagingVesselType.base:type_name -> beerproto.v1.PackagingVesselBase
-	6,  // 4: beerproto.v1.PackagingVesselType.step_time:type_name -> beerproto.v1.TimeType
-	7,  // 5: beerproto.v1.PackagingVesselType.start_gravity:type_name -> beerproto.v1.GravityType
-	7,  // 6: beerproto.v1.PackagingVesselType.end_gravity:type_name -> beerproto.v1.GravityType
-	8,  // 7: beerproto.v1.PackagingVesselType.start_ph:type_name -> beerproto.v1.AcidityType
-	8,  // 8: beerproto.v1.PackagingVesselType.end_ph:type_name -> beerproto.v1.AcidityType
-	9,  // 9: beerproto.v1.PackagingVesselType.start_temperature:type_name -> beerproto.v1.TemperatureType
-	9,  // 10: beerproto.v1.PackagingVesselType.end_temperature:type_name -> beerproto.v1.TemperatureType
-	10, // 11: beerproto.v1.PackagingVesselType.target_carbonation:type_name -> beerproto.v1.CarbonationType
-	1,  // 12: beerproto.v1.PackagingVesselType.carbonation_step:type_name -> beerproto.v1.CarbonationStep
-	11, // 13: beerproto.v1.PackagingVesselType.best_before:type_name -> google.protobuf.Timestamp
-	14, // [14:14] is the sub-list for method output_type
-	14, // [14:14] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	6,  // 3: beerproto.v1.PackagingVesselBase.max_carbonation:type_name -> beerproto.v1.CarbonationType
+	2,  // 4: beerproto.v1.PackagingVesselType.base:type_name -> beerproto.v1.PackagingVesselBase
+	7,  // 5: beerproto.v1.PackagingVesselType.step_time:type_name -> beerproto.v1.TimeType
+	8,  // 6: beerproto.v1.PackagingVesselType.start_gravity:type_name -> beerproto.v1.GravityType
+	8,  // 7: beerproto.v1.PackagingVesselType.end_gravity:type_name -> beerproto.v1.GravityType
+	9,  // 8: beerproto.v1.PackagingVesselType.start_ph:type_name -> beerproto.v1.AcidityType
+	9,  // 9: beerproto.v1.PackagingVesselType.end_ph:type_name -> beerproto.v1.AcidityType
+	10, // 10: beerproto.v1.PackagingVesselType.start_temperature:type_name -> beerproto.v1.TemperatureType
+	10, // 11: beerproto.v1.PackagingVesselType.end_temperature:type_name -> beerproto.v1.TemperatureType
+	6,  // 12: beerproto.v1.PackagingVesselType.target_carbonation:type_name -> beerproto.v1.CarbonationType
+	1,  // 13: beerproto.v1.PackagingVesselType.carbonation_step:type_name -> beerproto.v1.CarbonationStep
+	11, // 14: beerproto.v1.PackagingVesselType.best_before:type_name -> google.protobuf.Timestamp
+	15, // [15:15] is the sub-list for method output_type
+	15, // [15:15] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_beerproto_v1_packaging_vessel_proto_init() }

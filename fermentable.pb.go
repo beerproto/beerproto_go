@@ -30,6 +30,77 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type Cereal int32
+
+const (
+	Cereal_CEREAL_UNSPECIFIED Cereal = 0
+	Cereal_CEREAL_BARLEY      Cereal = 1
+	// wheat, with spelt, einkorn, emmer and khorasan
+	Cereal_CEREAL_WHEAT     Cereal = 2
+	Cereal_CEREAL_RYE       Cereal = 3
+	Cereal_CEREAL_OATS      Cereal = 4
+	Cereal_CEREAL_CORN      Cereal = 5
+	Cereal_CEREAL_RICE      Cereal = 6
+	Cereal_CEREAL_SORGHUM   Cereal = 7
+	Cereal_CEREAL_MILLET    Cereal = 8
+	Cereal_CEREAL_BUCKWHEAT Cereal = 9
+)
+
+// Enum value maps for Cereal.
+var (
+	Cereal_name = map[int32]string{
+		0: "CEREAL_UNSPECIFIED",
+		1: "CEREAL_BARLEY",
+		2: "CEREAL_WHEAT",
+		3: "CEREAL_RYE",
+		4: "CEREAL_OATS",
+		5: "CEREAL_CORN",
+		6: "CEREAL_RICE",
+		7: "CEREAL_SORGHUM",
+		8: "CEREAL_MILLET",
+		9: "CEREAL_BUCKWHEAT",
+	}
+	Cereal_value = map[string]int32{
+		"CEREAL_UNSPECIFIED": 0,
+		"CEREAL_BARLEY":      1,
+		"CEREAL_WHEAT":       2,
+		"CEREAL_RYE":         3,
+		"CEREAL_OATS":        4,
+		"CEREAL_CORN":        5,
+		"CEREAL_RICE":        6,
+		"CEREAL_SORGHUM":     7,
+		"CEREAL_MILLET":      8,
+		"CEREAL_BUCKWHEAT":   9,
+	}
+)
+
+func (x Cereal) Enum() *Cereal {
+	p := new(Cereal)
+	*p = x
+	return p
+}
+
+func (x Cereal) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Cereal) Descriptor() protoreflect.EnumDescriptor {
+	return file_beerproto_v1_fermentable_proto_enumTypes[0].Descriptor()
+}
+
+func (Cereal) Type() protoreflect.EnumType {
+	return &file_beerproto_v1_fermentable_proto_enumTypes[0]
+}
+
+func (x Cereal) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Cereal.Descriptor instead.
+func (Cereal) EnumDescriptor() ([]byte, []int) {
+	return file_beerproto_v1_fermentable_proto_rawDescGZIP(), []int{0}
+}
+
 type GrainCrush int32
 
 const (
@@ -69,11 +140,11 @@ func (x GrainCrush) String() string {
 }
 
 func (GrainCrush) Descriptor() protoreflect.EnumDescriptor {
-	return file_beerproto_v1_fermentable_proto_enumTypes[0].Descriptor()
+	return file_beerproto_v1_fermentable_proto_enumTypes[1].Descriptor()
 }
 
 func (GrainCrush) Type() protoreflect.EnumType {
-	return &file_beerproto_v1_fermentable_proto_enumTypes[0]
+	return &file_beerproto_v1_fermentable_proto_enumTypes[1]
 }
 
 func (x GrainCrush) Number() protoreflect.EnumNumber {
@@ -82,7 +153,7 @@ func (x GrainCrush) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GrainCrush.Descriptor instead.
 func (GrainCrush) EnumDescriptor() ([]byte, []int) {
-	return file_beerproto_v1_fermentable_proto_rawDescGZIP(), []int{0}
+	return file_beerproto_v1_fermentable_proto_rawDescGZIP(), []int{1}
 }
 
 type FermentableBaseType int32
@@ -144,11 +215,11 @@ func (x FermentableBaseType) String() string {
 }
 
 func (FermentableBaseType) Descriptor() protoreflect.EnumDescriptor {
-	return file_beerproto_v1_fermentable_proto_enumTypes[1].Descriptor()
+	return file_beerproto_v1_fermentable_proto_enumTypes[2].Descriptor()
 }
 
 func (FermentableBaseType) Type() protoreflect.EnumType {
-	return &file_beerproto_v1_fermentable_proto_enumTypes[1]
+	return &file_beerproto_v1_fermentable_proto_enumTypes[2]
 }
 
 func (x FermentableBaseType) Number() protoreflect.EnumNumber {
@@ -157,7 +228,7 @@ func (x FermentableBaseType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use FermentableBaseType.Descriptor instead.
 func (FermentableBaseType) EnumDescriptor() ([]byte, []int) {
-	return file_beerproto_v1_fermentable_proto_rawDescGZIP(), []int{1}
+	return file_beerproto_v1_fermentable_proto_rawDescGZIP(), []int{2}
 }
 
 type GrainGroup int32
@@ -219,11 +290,11 @@ func (x GrainGroup) String() string {
 }
 
 func (GrainGroup) Descriptor() protoreflect.EnumDescriptor {
-	return file_beerproto_v1_fermentable_proto_enumTypes[2].Descriptor()
+	return file_beerproto_v1_fermentable_proto_enumTypes[3].Descriptor()
 }
 
 func (GrainGroup) Type() protoreflect.EnumType {
-	return &file_beerproto_v1_fermentable_proto_enumTypes[2]
+	return &file_beerproto_v1_fermentable_proto_enumTypes[3]
 }
 
 func (x GrainGroup) Number() protoreflect.EnumNumber {
@@ -232,7 +303,7 @@ func (x GrainGroup) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GrainGroup.Descriptor instead.
 func (GrainGroup) EnumDescriptor() ([]byte, []int) {
-	return file_beerproto_v1_fermentable_proto_rawDescGZIP(), []int{2}
+	return file_beerproto_v1_fermentable_proto_rawDescGZIP(), []int{3}
 }
 
 // FermentableBase provides unique properties to identify individual records of fermentable ingredients.
@@ -252,8 +323,12 @@ type FermentableBase struct {
 	DiPh *AcidityType `protobuf:"bytes,10,opt,name=di_ph,json=diPh,proto3" json:"di_ph,omitempty"`
 	// The acid this fermentable absorbs per kilogram to move one pH unit. Paired with di_ph to give the malt's titration behaviour: di_ph fixes where the curve sits, buffering_capacity how steeply it resists moving. Carried on the base so recipe additions can solve the grist's proton balance.
 	BufferingCapacity *BufferingCapacityType `protobuf:"bytes,11,opt,name=buffering_capacity,json=bufferingCapacity,proto3" json:"buffering_capacity,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// The cereal a grain or extract is made from, the main one for a blend,
+	// so a label can declare its allergens. Unspecified for a sugar, fruit,
+	// honey or an unknown grain.
+	Cereal        Cereal `protobuf:"varint,12,opt,name=cereal,proto3,enum=beerproto.v1.Cereal" json:"cereal,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *FermentableBase) Reset() {
@@ -361,6 +436,13 @@ func (x *FermentableBase) GetBufferingCapacity() *BufferingCapacityType {
 		return x.BufferingCapacity
 	}
 	return nil
+}
+
+func (x *FermentableBase) GetCereal() Cereal {
+	if x != nil {
+		return x.Cereal
+	}
+	return Cereal_CEREAL_UNSPECIFIED
 }
 
 // FermentableType collects the attributes of a fermentable ingredient to store as record information
@@ -1047,7 +1129,7 @@ var File_beerproto_v1_fermentable_proto protoreflect.FileDescriptor
 
 const file_beerproto_v1_fermentable_proto_rawDesc = "" +
 	"\n" +
-	"\x1ebeerproto/v1/fermentable.proto\x12\fbeerproto.v1\x1a$beerproto/v1/measureable_units.proto\x1a\x19beerproto/v1/timing.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bbuf/validate/validate.proto\"\xca\x04\n" +
+	"\x1ebeerproto/v1/fermentable.proto\x12\fbeerproto.v1\x1a$beerproto/v1/measureable_units.proto\x1a\x19beerproto/v1/timing.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bbuf/validate/validate.proto\"\x82\x05\n" +
 	"\x0fFermentableBase\x12B\n" +
 	"\x04type\x18\x01 \x01(\x0e2!.beerproto.v1.FermentableBaseTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02 \x00R\x04type\x12\x16\n" +
 	"\x06origin\x18\x02 \x01(\tR\x06origin\x12C\n" +
@@ -1063,7 +1145,8 @@ const file_beerproto_v1_fermentable_proto_rawDesc = "" +
 	"\x0fdiastatic_power\x18\t \x01(\v2 .beerproto.v1.DiastaticPowerTypeR\x0ediastaticPower\x12.\n" +
 	"\x05di_ph\x18\n" +
 	" \x01(\v2\x19.beerproto.v1.AcidityTypeR\x04diPh\x12R\n" +
-	"\x12buffering_capacity\x18\v \x01(\v2#.beerproto.v1.BufferingCapacityTypeR\x11bufferingCapacity\"\xc2\n" +
+	"\x12buffering_capacity\x18\v \x01(\v2#.beerproto.v1.BufferingCapacityTypeR\x11bufferingCapacity\x126\n" +
+	"\x06cereal\x18\f \x01(\x0e2\x14.beerproto.v1.CerealB\b\xbaH\x05\x82\x01\x02\x10\x01R\x06cereal\"\xc2\n" +
 	"\n" +
 	"\x0fFermentableType\x129\n" +
 	"\x04base\x18\x01 \x01(\v2\x1d.beerproto.v1.FermentableBaseB\x06\xbaH\x03\xc8\x01\x01R\x04base\x12\x1b\n" +
@@ -1128,7 +1211,19 @@ const file_beerproto_v1_fermentable_proto_rawDesc = "" +
 	"\x05color\x18\v \x01(\v2\x17.beerproto.v1.ColorTypeR\x05color\x126\n" +
 	"\n" +
 	"unit_price\x18\f \x01(\v2\x17.beerproto.v1.PriceTypeR\tunitPriceB\x0f\n" +
-	"\x06amount\x12\x05\xbaH\x02\b\x01*\x8a\x01\n" +
+	"\x06amount\x12\x05\xbaH\x02\b\x01*\xc5\x01\n" +
+	"\x06Cereal\x12\x16\n" +
+	"\x12CEREAL_UNSPECIFIED\x10\x00\x12\x11\n" +
+	"\rCEREAL_BARLEY\x10\x01\x12\x10\n" +
+	"\fCEREAL_WHEAT\x10\x02\x12\x0e\n" +
+	"\n" +
+	"CEREAL_RYE\x10\x03\x12\x0f\n" +
+	"\vCEREAL_OATS\x10\x04\x12\x0f\n" +
+	"\vCEREAL_CORN\x10\x05\x12\x0f\n" +
+	"\vCEREAL_RICE\x10\x06\x12\x12\n" +
+	"\x0eCEREAL_SORGHUM\x10\a\x12\x11\n" +
+	"\rCEREAL_MILLET\x10\b\x12\x14\n" +
+	"\x10CEREAL_BUCKWHEAT\x10\t*\x8a\x01\n" +
 	"\n" +
 	"GrainCrush\x12\x1b\n" +
 	"\x17GRAIN_CRUSH_UNSPECIFIED\x10\x00\x12\x19\n" +
@@ -1171,86 +1266,88 @@ func file_beerproto_v1_fermentable_proto_rawDescGZIP() []byte {
 	return file_beerproto_v1_fermentable_proto_rawDescData
 }
 
-var file_beerproto_v1_fermentable_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_beerproto_v1_fermentable_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
 var file_beerproto_v1_fermentable_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_beerproto_v1_fermentable_proto_goTypes = []any{
-	(GrainCrush)(0),                  // 0: beerproto.v1.GrainCrush
-	(FermentableBaseType)(0),         // 1: beerproto.v1.FermentableBaseType
-	(GrainGroup)(0),                  // 2: beerproto.v1.GrainGroup
-	(*FermentableBase)(nil),          // 3: beerproto.v1.FermentableBase
-	(*FermentableType)(nil),          // 4: beerproto.v1.FermentableType
-	(*FermentableAdditionType)(nil),  // 5: beerproto.v1.FermentableAdditionType
-	(*YieldType)(nil),                // 6: beerproto.v1.YieldType
-	(*FermentableInventoryType)(nil), // 7: beerproto.v1.FermentableInventoryType
-	(*FermentableLotType)(nil),       // 8: beerproto.v1.FermentableLotType
-	(*ColorType)(nil),                // 9: beerproto.v1.ColorType
-	(*DiastaticPowerType)(nil),       // 10: beerproto.v1.DiastaticPowerType
-	(*AcidityType)(nil),              // 11: beerproto.v1.AcidityType
-	(*BufferingCapacityType)(nil),    // 12: beerproto.v1.BufferingCapacityType
-	(*PercentType)(nil),              // 13: beerproto.v1.PercentType
-	(*EnzymeActivityType)(nil),       // 14: beerproto.v1.EnzymeActivityType
-	(*ViscosityType)(nil),            // 15: beerproto.v1.ViscosityType
-	(*ConcentrationType)(nil),        // 16: beerproto.v1.ConcentrationType
-	(*TimingType)(nil),               // 17: beerproto.v1.TimingType
-	(*MassType)(nil),                 // 18: beerproto.v1.MassType
-	(*VolumeType)(nil),               // 19: beerproto.v1.VolumeType
-	(*PriceType)(nil),                // 20: beerproto.v1.PriceType
-	(*GravityType)(nil),              // 21: beerproto.v1.GravityType
-	(*timestamppb.Timestamp)(nil),    // 22: google.protobuf.Timestamp
+	(Cereal)(0),                      // 0: beerproto.v1.Cereal
+	(GrainCrush)(0),                  // 1: beerproto.v1.GrainCrush
+	(FermentableBaseType)(0),         // 2: beerproto.v1.FermentableBaseType
+	(GrainGroup)(0),                  // 3: beerproto.v1.GrainGroup
+	(*FermentableBase)(nil),          // 4: beerproto.v1.FermentableBase
+	(*FermentableType)(nil),          // 5: beerproto.v1.FermentableType
+	(*FermentableAdditionType)(nil),  // 6: beerproto.v1.FermentableAdditionType
+	(*YieldType)(nil),                // 7: beerproto.v1.YieldType
+	(*FermentableInventoryType)(nil), // 8: beerproto.v1.FermentableInventoryType
+	(*FermentableLotType)(nil),       // 9: beerproto.v1.FermentableLotType
+	(*ColorType)(nil),                // 10: beerproto.v1.ColorType
+	(*DiastaticPowerType)(nil),       // 11: beerproto.v1.DiastaticPowerType
+	(*AcidityType)(nil),              // 12: beerproto.v1.AcidityType
+	(*BufferingCapacityType)(nil),    // 13: beerproto.v1.BufferingCapacityType
+	(*PercentType)(nil),              // 14: beerproto.v1.PercentType
+	(*EnzymeActivityType)(nil),       // 15: beerproto.v1.EnzymeActivityType
+	(*ViscosityType)(nil),            // 16: beerproto.v1.ViscosityType
+	(*ConcentrationType)(nil),        // 17: beerproto.v1.ConcentrationType
+	(*TimingType)(nil),               // 18: beerproto.v1.TimingType
+	(*MassType)(nil),                 // 19: beerproto.v1.MassType
+	(*VolumeType)(nil),               // 20: beerproto.v1.VolumeType
+	(*PriceType)(nil),                // 21: beerproto.v1.PriceType
+	(*GravityType)(nil),              // 22: beerproto.v1.GravityType
+	(*timestamppb.Timestamp)(nil),    // 23: google.protobuf.Timestamp
 }
 var file_beerproto_v1_fermentable_proto_depIdxs = []int32{
-	1,  // 0: beerproto.v1.FermentableBase.type:type_name -> beerproto.v1.FermentableBaseType
-	2,  // 1: beerproto.v1.FermentableBase.grain_group:type_name -> beerproto.v1.GrainGroup
-	6,  // 2: beerproto.v1.FermentableBase.yield:type_name -> beerproto.v1.YieldType
-	9,  // 3: beerproto.v1.FermentableBase.color:type_name -> beerproto.v1.ColorType
-	10, // 4: beerproto.v1.FermentableBase.diastatic_power:type_name -> beerproto.v1.DiastaticPowerType
-	11, // 5: beerproto.v1.FermentableBase.di_ph:type_name -> beerproto.v1.AcidityType
-	12, // 6: beerproto.v1.FermentableBase.buffering_capacity:type_name -> beerproto.v1.BufferingCapacityType
-	3,  // 7: beerproto.v1.FermentableType.base:type_name -> beerproto.v1.FermentableBase
-	13, // 8: beerproto.v1.FermentableType.max_in_batch:type_name -> beerproto.v1.PercentType
-	13, // 9: beerproto.v1.FermentableType.protein:type_name -> beerproto.v1.PercentType
-	14, // 10: beerproto.v1.FermentableType.alpha_amylase:type_name -> beerproto.v1.EnzymeActivityType
-	10, // 11: beerproto.v1.FermentableType.diastatic_power:type_name -> beerproto.v1.DiastaticPowerType
-	13, // 12: beerproto.v1.FermentableType.moisture:type_name -> beerproto.v1.PercentType
-	7,  // 13: beerproto.v1.FermentableType.inventory:type_name -> beerproto.v1.FermentableInventoryType
-	13, // 14: beerproto.v1.FermentableType.kolbach_index:type_name -> beerproto.v1.PercentType
-	13, // 15: beerproto.v1.FermentableType.glassy:type_name -> beerproto.v1.PercentType
-	13, // 16: beerproto.v1.FermentableType.plump:type_name -> beerproto.v1.PercentType
-	13, // 17: beerproto.v1.FermentableType.half:type_name -> beerproto.v1.PercentType
-	13, // 18: beerproto.v1.FermentableType.mealy:type_name -> beerproto.v1.PercentType
-	13, // 19: beerproto.v1.FermentableType.thru:type_name -> beerproto.v1.PercentType
-	13, // 20: beerproto.v1.FermentableType.friability:type_name -> beerproto.v1.PercentType
-	11, // 21: beerproto.v1.FermentableType.di_ph:type_name -> beerproto.v1.AcidityType
-	15, // 22: beerproto.v1.FermentableType.viscosity:type_name -> beerproto.v1.ViscosityType
-	16, // 23: beerproto.v1.FermentableType.dms_p:type_name -> beerproto.v1.ConcentrationType
-	16, // 24: beerproto.v1.FermentableType.fan:type_name -> beerproto.v1.ConcentrationType
-	13, // 25: beerproto.v1.FermentableType.fermentability:type_name -> beerproto.v1.PercentType
-	16, // 26: beerproto.v1.FermentableType.beta_glucan:type_name -> beerproto.v1.ConcentrationType
-	12, // 27: beerproto.v1.FermentableType.buffering_capacity:type_name -> beerproto.v1.BufferingCapacityType
-	3,  // 28: beerproto.v1.FermentableAdditionType.base:type_name -> beerproto.v1.FermentableBase
-	17, // 29: beerproto.v1.FermentableAdditionType.timing:type_name -> beerproto.v1.TimingType
-	18, // 30: beerproto.v1.FermentableAdditionType.mass:type_name -> beerproto.v1.MassType
-	19, // 31: beerproto.v1.FermentableAdditionType.volume:type_name -> beerproto.v1.VolumeType
-	20, // 32: beerproto.v1.FermentableAdditionType.unit_price:type_name -> beerproto.v1.PriceType
-	13, // 33: beerproto.v1.YieldType.fine_grind:type_name -> beerproto.v1.PercentType
-	13, // 34: beerproto.v1.YieldType.coarse_grind:type_name -> beerproto.v1.PercentType
-	13, // 35: beerproto.v1.YieldType.fine_coarse_difference:type_name -> beerproto.v1.PercentType
-	21, // 36: beerproto.v1.YieldType.potential:type_name -> beerproto.v1.GravityType
-	8,  // 37: beerproto.v1.FermentableInventoryType.lots:type_name -> beerproto.v1.FermentableLotType
-	22, // 38: beerproto.v1.FermentableLotType.received_on:type_name -> google.protobuf.Timestamp
-	18, // 39: beerproto.v1.FermentableLotType.mass:type_name -> beerproto.v1.MassType
-	19, // 40: beerproto.v1.FermentableLotType.volume:type_name -> beerproto.v1.VolumeType
-	22, // 41: beerproto.v1.FermentableLotType.best_before:type_name -> google.protobuf.Timestamp
-	21, // 42: beerproto.v1.FermentableLotType.lot_potential:type_name -> beerproto.v1.GravityType
-	0,  // 43: beerproto.v1.FermentableLotType.crush:type_name -> beerproto.v1.GrainCrush
-	13, // 44: beerproto.v1.FermentableLotType.moisture:type_name -> beerproto.v1.PercentType
-	9,  // 45: beerproto.v1.FermentableLotType.color:type_name -> beerproto.v1.ColorType
-	20, // 46: beerproto.v1.FermentableLotType.unit_price:type_name -> beerproto.v1.PriceType
-	47, // [47:47] is the sub-list for method output_type
-	47, // [47:47] is the sub-list for method input_type
-	47, // [47:47] is the sub-list for extension type_name
-	47, // [47:47] is the sub-list for extension extendee
-	0,  // [0:47] is the sub-list for field type_name
+	2,  // 0: beerproto.v1.FermentableBase.type:type_name -> beerproto.v1.FermentableBaseType
+	3,  // 1: beerproto.v1.FermentableBase.grain_group:type_name -> beerproto.v1.GrainGroup
+	7,  // 2: beerproto.v1.FermentableBase.yield:type_name -> beerproto.v1.YieldType
+	10, // 3: beerproto.v1.FermentableBase.color:type_name -> beerproto.v1.ColorType
+	11, // 4: beerproto.v1.FermentableBase.diastatic_power:type_name -> beerproto.v1.DiastaticPowerType
+	12, // 5: beerproto.v1.FermentableBase.di_ph:type_name -> beerproto.v1.AcidityType
+	13, // 6: beerproto.v1.FermentableBase.buffering_capacity:type_name -> beerproto.v1.BufferingCapacityType
+	0,  // 7: beerproto.v1.FermentableBase.cereal:type_name -> beerproto.v1.Cereal
+	4,  // 8: beerproto.v1.FermentableType.base:type_name -> beerproto.v1.FermentableBase
+	14, // 9: beerproto.v1.FermentableType.max_in_batch:type_name -> beerproto.v1.PercentType
+	14, // 10: beerproto.v1.FermentableType.protein:type_name -> beerproto.v1.PercentType
+	15, // 11: beerproto.v1.FermentableType.alpha_amylase:type_name -> beerproto.v1.EnzymeActivityType
+	11, // 12: beerproto.v1.FermentableType.diastatic_power:type_name -> beerproto.v1.DiastaticPowerType
+	14, // 13: beerproto.v1.FermentableType.moisture:type_name -> beerproto.v1.PercentType
+	8,  // 14: beerproto.v1.FermentableType.inventory:type_name -> beerproto.v1.FermentableInventoryType
+	14, // 15: beerproto.v1.FermentableType.kolbach_index:type_name -> beerproto.v1.PercentType
+	14, // 16: beerproto.v1.FermentableType.glassy:type_name -> beerproto.v1.PercentType
+	14, // 17: beerproto.v1.FermentableType.plump:type_name -> beerproto.v1.PercentType
+	14, // 18: beerproto.v1.FermentableType.half:type_name -> beerproto.v1.PercentType
+	14, // 19: beerproto.v1.FermentableType.mealy:type_name -> beerproto.v1.PercentType
+	14, // 20: beerproto.v1.FermentableType.thru:type_name -> beerproto.v1.PercentType
+	14, // 21: beerproto.v1.FermentableType.friability:type_name -> beerproto.v1.PercentType
+	12, // 22: beerproto.v1.FermentableType.di_ph:type_name -> beerproto.v1.AcidityType
+	16, // 23: beerproto.v1.FermentableType.viscosity:type_name -> beerproto.v1.ViscosityType
+	17, // 24: beerproto.v1.FermentableType.dms_p:type_name -> beerproto.v1.ConcentrationType
+	17, // 25: beerproto.v1.FermentableType.fan:type_name -> beerproto.v1.ConcentrationType
+	14, // 26: beerproto.v1.FermentableType.fermentability:type_name -> beerproto.v1.PercentType
+	17, // 27: beerproto.v1.FermentableType.beta_glucan:type_name -> beerproto.v1.ConcentrationType
+	13, // 28: beerproto.v1.FermentableType.buffering_capacity:type_name -> beerproto.v1.BufferingCapacityType
+	4,  // 29: beerproto.v1.FermentableAdditionType.base:type_name -> beerproto.v1.FermentableBase
+	18, // 30: beerproto.v1.FermentableAdditionType.timing:type_name -> beerproto.v1.TimingType
+	19, // 31: beerproto.v1.FermentableAdditionType.mass:type_name -> beerproto.v1.MassType
+	20, // 32: beerproto.v1.FermentableAdditionType.volume:type_name -> beerproto.v1.VolumeType
+	21, // 33: beerproto.v1.FermentableAdditionType.unit_price:type_name -> beerproto.v1.PriceType
+	14, // 34: beerproto.v1.YieldType.fine_grind:type_name -> beerproto.v1.PercentType
+	14, // 35: beerproto.v1.YieldType.coarse_grind:type_name -> beerproto.v1.PercentType
+	14, // 36: beerproto.v1.YieldType.fine_coarse_difference:type_name -> beerproto.v1.PercentType
+	22, // 37: beerproto.v1.YieldType.potential:type_name -> beerproto.v1.GravityType
+	9,  // 38: beerproto.v1.FermentableInventoryType.lots:type_name -> beerproto.v1.FermentableLotType
+	23, // 39: beerproto.v1.FermentableLotType.received_on:type_name -> google.protobuf.Timestamp
+	19, // 40: beerproto.v1.FermentableLotType.mass:type_name -> beerproto.v1.MassType
+	20, // 41: beerproto.v1.FermentableLotType.volume:type_name -> beerproto.v1.VolumeType
+	23, // 42: beerproto.v1.FermentableLotType.best_before:type_name -> google.protobuf.Timestamp
+	22, // 43: beerproto.v1.FermentableLotType.lot_potential:type_name -> beerproto.v1.GravityType
+	1,  // 44: beerproto.v1.FermentableLotType.crush:type_name -> beerproto.v1.GrainCrush
+	14, // 45: beerproto.v1.FermentableLotType.moisture:type_name -> beerproto.v1.PercentType
+	10, // 46: beerproto.v1.FermentableLotType.color:type_name -> beerproto.v1.ColorType
+	21, // 47: beerproto.v1.FermentableLotType.unit_price:type_name -> beerproto.v1.PriceType
+	48, // [48:48] is the sub-list for method output_type
+	48, // [48:48] is the sub-list for method input_type
+	48, // [48:48] is the sub-list for extension type_name
+	48, // [48:48] is the sub-list for extension extendee
+	0,  // [0:48] is the sub-list for field type_name
 }
 
 func init() { file_beerproto_v1_fermentable_proto_init() }
@@ -1273,7 +1370,7 @@ func file_beerproto_v1_fermentable_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_beerproto_v1_fermentable_proto_rawDesc), len(file_beerproto_v1_fermentable_proto_rawDesc)),
-			NumEnums:      3,
+			NumEnums:      4,
 			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,

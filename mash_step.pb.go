@@ -112,8 +112,12 @@ type MashStepType struct {
 	StepTemperature   *TemperatureType `protobuf:"bytes,12,opt,name=step_temperature,json=stepTemperature,proto3" json:"step_temperature,omitempty"`
 	// Also known as the mash thickness. eg 1.75 qt/lb or 3.65 L/kg
 	WaterGrainRatio *SpecificVolumeType `protobuf:"bytes,13,opt,name=water_grain_ratio,json=waterGrainRatio,proto3" json:"water_grain_ratio,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// How a decoction step is run: set only when type is MASH_STEP_UNIT_DECOCTION.
+	// step_temperature stays the temperature the whole mash reaches once the
+	// boiled portion is returned.
+	Decoction     *DecoctionType `protobuf:"bytes,14,opt,name=decoction,proto3" json:"decoction,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MashStepType) Reset() {
@@ -237,11 +241,93 @@ func (x *MashStepType) GetWaterGrainRatio() *SpecificVolumeType {
 	return nil
 }
 
+func (x *MashStepType) GetDecoction() *DecoctionType {
+	if x != nil {
+		return x.Decoction
+	}
+	return nil
+}
+
+// A decoction: part of the mash pulled, rested, boiled and returned to raise
+// the rest of it to the step's temperature.
+type DecoctionType struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The share of the mash pulled, thick part first. Empty when unknown (an
+	// import that never said), for the app to suggest one.
+	Portion *PercentType `protobuf:"bytes,1,opt,name=portion,proto3" json:"portion,omitempty"`
+	// The rest the pulled portion is held at before it boils, commonly a
+	// saccharification rest of 65–72 °C. Empty for none.
+	RestTemperature *TemperatureType `protobuf:"bytes,2,opt,name=rest_temperature,json=restTemperature,proto3" json:"rest_temperature,omitempty"`
+	RestTime        *TimeType        `protobuf:"bytes,3,opt,name=rest_time,json=restTime,proto3" json:"rest_time,omitempty"`
+	// How long the pulled portion boils before it goes back.
+	BoilTime      *TimeType `protobuf:"bytes,4,opt,name=boil_time,json=boilTime,proto3" json:"boil_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DecoctionType) Reset() {
+	*x = DecoctionType{}
+	mi := &file_beerproto_v1_mash_step_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DecoctionType) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DecoctionType) ProtoMessage() {}
+
+func (x *DecoctionType) ProtoReflect() protoreflect.Message {
+	mi := &file_beerproto_v1_mash_step_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DecoctionType.ProtoReflect.Descriptor instead.
+func (*DecoctionType) Descriptor() ([]byte, []int) {
+	return file_beerproto_v1_mash_step_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *DecoctionType) GetPortion() *PercentType {
+	if x != nil {
+		return x.Portion
+	}
+	return nil
+}
+
+func (x *DecoctionType) GetRestTemperature() *TemperatureType {
+	if x != nil {
+		return x.RestTemperature
+	}
+	return nil
+}
+
+func (x *DecoctionType) GetRestTime() *TimeType {
+	if x != nil {
+		return x.RestTime
+	}
+	return nil
+}
+
+func (x *DecoctionType) GetBoilTime() *TimeType {
+	if x != nil {
+		return x.BoilTime
+	}
+	return nil
+}
+
 var File_beerproto_v1_mash_step_proto protoreflect.FileDescriptor
 
 const file_beerproto_v1_mash_step_proto_rawDesc = "" +
 	"\n" +
-	"\x1cbeerproto/v1/mash_step.proto\x12\fbeerproto.v1\x1a$beerproto/v1/measureable_units.proto\x1a\x1bbuf/validate/validate.proto\"\xec\x05\n" +
+	"\x1cbeerproto/v1/mash_step.proto\x12\fbeerproto.v1\x1a$beerproto/v1/measureable_units.proto\x1a\x1bbuf/validate/validate.proto\"\xa7\x06\n" +
 	"\fMashStepType\x12\x1b\n" +
 	"\x02id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x02id\x12;\n" +
 	"\tstep_time\x18\x02 \x01(\v2\x16.beerproto.v1.TimeTypeB\x06\xbaH\x03\xc8\x01\x01R\bstepTime\x123\n" +
@@ -257,7 +343,13 @@ const file_beerproto_v1_mash_step_proto_rawDesc = "" +
 	" \x01(\x0e2\x1a.beerproto.v1.MashStepUnitB\v\xbaH\b\xc8\x01\x01\x82\x01\x02 \x00R\x04type\x120\n" +
 	"\x06amount\x18\v \x01(\v2\x18.beerproto.v1.VolumeTypeR\x06amount\x12P\n" +
 	"\x10step_temperature\x18\f \x01(\v2\x1d.beerproto.v1.TemperatureTypeB\x06\xbaH\x03\xc8\x01\x01R\x0fstepTemperature\x12L\n" +
-	"\x11water_grain_ratio\x18\r \x01(\v2 .beerproto.v1.SpecificVolumeTypeR\x0fwaterGrainRatio*\x89\x02\n" +
+	"\x11water_grain_ratio\x18\r \x01(\v2 .beerproto.v1.SpecificVolumeTypeR\x0fwaterGrainRatio\x129\n" +
+	"\tdecoction\x18\x0e \x01(\v2\x1b.beerproto.v1.DecoctionTypeR\tdecoction\"\xf8\x01\n" +
+	"\rDecoctionType\x123\n" +
+	"\aportion\x18\x01 \x01(\v2\x19.beerproto.v1.PercentTypeR\aportion\x12H\n" +
+	"\x10rest_temperature\x18\x02 \x01(\v2\x1d.beerproto.v1.TemperatureTypeR\x0frestTemperature\x123\n" +
+	"\trest_time\x18\x03 \x01(\v2\x16.beerproto.v1.TimeTypeR\brestTime\x123\n" +
+	"\tboil_time\x18\x04 \x01(\v2\x16.beerproto.v1.TimeTypeR\bboilTime*\x89\x02\n" +
 	"\fMashStepUnit\x12\x1e\n" +
 	"\x1aMASH_STEP_UNIT_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17MASH_STEP_UNIT_INFUSION\x10\x01\x12\x1e\n" +
@@ -282,32 +374,39 @@ func file_beerproto_v1_mash_step_proto_rawDescGZIP() []byte {
 }
 
 var file_beerproto_v1_mash_step_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_beerproto_v1_mash_step_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_beerproto_v1_mash_step_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_beerproto_v1_mash_step_proto_goTypes = []any{
 	(MashStepUnit)(0),          // 0: beerproto.v1.MashStepUnit
 	(*MashStepType)(nil),       // 1: beerproto.v1.MashStepType
-	(*TimeType)(nil),           // 2: beerproto.v1.TimeType
-	(*TemperatureType)(nil),    // 3: beerproto.v1.TemperatureType
-	(*AcidityType)(nil),        // 4: beerproto.v1.AcidityType
-	(*VolumeType)(nil),         // 5: beerproto.v1.VolumeType
-	(*SpecificVolumeType)(nil), // 6: beerproto.v1.SpecificVolumeType
+	(*DecoctionType)(nil),      // 2: beerproto.v1.DecoctionType
+	(*TimeType)(nil),           // 3: beerproto.v1.TimeType
+	(*TemperatureType)(nil),    // 4: beerproto.v1.TemperatureType
+	(*AcidityType)(nil),        // 5: beerproto.v1.AcidityType
+	(*VolumeType)(nil),         // 6: beerproto.v1.VolumeType
+	(*SpecificVolumeType)(nil), // 7: beerproto.v1.SpecificVolumeType
+	(*PercentType)(nil),        // 8: beerproto.v1.PercentType
 }
 var file_beerproto_v1_mash_step_proto_depIdxs = []int32{
-	2,  // 0: beerproto.v1.MashStepType.step_time:type_name -> beerproto.v1.TimeType
-	2,  // 1: beerproto.v1.MashStepType.ramp_time:type_name -> beerproto.v1.TimeType
-	3,  // 2: beerproto.v1.MashStepType.end_temperature:type_name -> beerproto.v1.TemperatureType
-	3,  // 3: beerproto.v1.MashStepType.infuse_temperature:type_name -> beerproto.v1.TemperatureType
-	4,  // 4: beerproto.v1.MashStepType.start_ph:type_name -> beerproto.v1.AcidityType
-	4,  // 5: beerproto.v1.MashStepType.end_ph:type_name -> beerproto.v1.AcidityType
+	3,  // 0: beerproto.v1.MashStepType.step_time:type_name -> beerproto.v1.TimeType
+	3,  // 1: beerproto.v1.MashStepType.ramp_time:type_name -> beerproto.v1.TimeType
+	4,  // 2: beerproto.v1.MashStepType.end_temperature:type_name -> beerproto.v1.TemperatureType
+	4,  // 3: beerproto.v1.MashStepType.infuse_temperature:type_name -> beerproto.v1.TemperatureType
+	5,  // 4: beerproto.v1.MashStepType.start_ph:type_name -> beerproto.v1.AcidityType
+	5,  // 5: beerproto.v1.MashStepType.end_ph:type_name -> beerproto.v1.AcidityType
 	0,  // 6: beerproto.v1.MashStepType.type:type_name -> beerproto.v1.MashStepUnit
-	5,  // 7: beerproto.v1.MashStepType.amount:type_name -> beerproto.v1.VolumeType
-	3,  // 8: beerproto.v1.MashStepType.step_temperature:type_name -> beerproto.v1.TemperatureType
-	6,  // 9: beerproto.v1.MashStepType.water_grain_ratio:type_name -> beerproto.v1.SpecificVolumeType
-	10, // [10:10] is the sub-list for method output_type
-	10, // [10:10] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	6,  // 7: beerproto.v1.MashStepType.amount:type_name -> beerproto.v1.VolumeType
+	4,  // 8: beerproto.v1.MashStepType.step_temperature:type_name -> beerproto.v1.TemperatureType
+	7,  // 9: beerproto.v1.MashStepType.water_grain_ratio:type_name -> beerproto.v1.SpecificVolumeType
+	2,  // 10: beerproto.v1.MashStepType.decoction:type_name -> beerproto.v1.DecoctionType
+	8,  // 11: beerproto.v1.DecoctionType.portion:type_name -> beerproto.v1.PercentType
+	4,  // 12: beerproto.v1.DecoctionType.rest_temperature:type_name -> beerproto.v1.TemperatureType
+	3,  // 13: beerproto.v1.DecoctionType.rest_time:type_name -> beerproto.v1.TimeType
+	3,  // 14: beerproto.v1.DecoctionType.boil_time:type_name -> beerproto.v1.TimeType
+	15, // [15:15] is the sub-list for method output_type
+	15, // [15:15] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_beerproto_v1_mash_step_proto_init() }
@@ -322,7 +421,7 @@ func file_beerproto_v1_mash_step_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_beerproto_v1_mash_step_proto_rawDesc), len(file_beerproto_v1_mash_step_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   1,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
